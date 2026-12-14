@@ -2,18 +2,62 @@
 @import '@openng/optimus-ui-tailwindcss';
 
 @theme {
-  --color-tinta: #0E1116;
-  --color-papel: #F6F2EA;
-  --color-laton: #C9A96A;
-  --color-hanko: #8A1C2B;
+  --color-tinta: #0e1116;
+  --color-papel: #f6f2ea;
+  --color-laton: #c9a96a;
+  --color-hanko: #8a1c2b;
   --color-texto: #141414;
-  --color-texto-suave: #5B5B63;
-  --color-linea: #D8D2C4;
+  --color-texto-suave: #5b5b63;
+  --color-linea: #d8d2c4;
   --font-titulos: 'Shippori Mincho', serif;
   --font-texto: 'Manrope', sans-serif;
 }
 
 @layer base {
-  body { @apply bg-papel text-texto font-texto; }
-  h1, h2, h3 { @apply font-titulos font-semibold; }
+  body {
+    @apply bg-papel text-texto font-texto;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulos font-semibold;
+  }
+}
+
+/* Aparecer al hacer scroll */
+.aparecer {
+  opacity: 0;
+}
+.aparecer.visible {
+  animation: aparecer 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fundido entre páginas */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* Si el usuario tiene desactivadas las animaciones en su sistema, no se anima nada */
+@media (prefers-reduced-motion: reduce) {
+  .aparecer,
+  .aparecer.visible {
+    opacity: 1;
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
