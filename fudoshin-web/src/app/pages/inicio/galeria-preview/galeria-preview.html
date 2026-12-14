@@ -1,0 +1,29 @@
+<section id="galeria" class="bg-papel">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
+                       [titulo]="t.titulo[idioma.actual()]" [centrado]="true" />
+
+    <div class="grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4">
+      @for (f of fotos; track f.src; let i = $index) {
+        <figure class="group relative overflow-hidden rounded-md bg-tinta"
+                [class.md:col-span-2]="i === 0"
+                [class.md:row-span-2]="i === 0">
+          <span aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center font-titulos text-5xl text-laton/20">道</span>
+          <img [src]="f.src" [alt]="f.alt[idioma.actual()]" loading="lazy" (error)="ocultar($event)"
+               class="relative h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <figcaption class="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-tinta/90 to-transparent p-4 text-sm text-papel transition group-hover:translate-y-0">
+            {{ f.alt[idioma.actual()] }}
+          </figcaption>
+        </figure>
+      }
+    </div>
+
+    <div class="mt-12 text-center">
+      <a [routerLink]="['/', idioma.actual(), 'galeria']"
+         class="inline-flex items-center gap-2 border-b border-tinta pb-1 font-semibold text-tinta transition hover:border-laton hover:text-laton">
+        {{ t.verGaleria[idioma.actual()] }} →
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<app-page-header [antetitulo]="t.antetitulo[idioma.actual()]"
+                 [titulo]="t.titulo[idioma.actual()]"
+                 [texto]="t.texto[idioma.actual()]" [kanji]="'空手'" />
+
+<div class="bg-papel">
+  <div class="mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-2">
+    @for (c of clases; track c.id) {
+      <article [id]="c.id"
+               class="row-span-4 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white/70 transition hover:border-laton hover:shadow-lg">
+
+        <!-- 1. Cabecera -->
+        <div class="flex items-center justify-between gap-4 bg-tinta px-6 py-5 text-papel">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">{{ c.edad[idioma.actual()] }}</p>
+            <h2 class="mt-1 text-2xl leading-tight">{{ c.nombre[idioma.actual()] }}</h2>
+          </div>
+          <span aria-hidden="true" class="w-20 shrink-0 text-right font-titulos text-3xl text-laton/80">{{ kanji[c.disciplina] }}</span>
+        </div>
+
+        <!-- 2. Descripción -->
+        <p class="px-6 pt-6 text-texto-suave">{{ c.resumen[idioma.actual()] }}</p>
+
+        <!-- 3. Datos -->
+        <dl class="mx-6 mt-6 space-y-3 border-t border-linea pt-5 text-sm">
+          <div class="grid grid-cols-[110px_1fr] gap-4">
+            <dt class="text-texto-suave">{{ t.profesor[idioma.actual()] }}</dt>
+            <dd class="font-semibold text-tinta">{{ profesores(c) }}</dd>
+          </div>
+          <div class="grid grid-cols-[110px_1fr] gap-4">
+            <dt class="text-texto-suave">{{ t.precio[idioma.actual()] }}</dt>
+            <dd class="font-semibold text-tinta">{{ precio(c) }}</dd>
+          </div>
+        </dl>
+
+        <!-- 4. Botones -->
+        <div class="flex flex-wrap items-end gap-3 p-6">
+          <p-button [label]="UI.pruebaGratis[idioma.actual()]" size="small"
+                    [routerLink]="['/', idioma.actual()]" fragment="contacto" />
+          <p-button [label]="UI.verHorarios[idioma.actual()]" size="small" [outlined]="true"
+                    [routerLink]="['/', idioma.actual(), 'horarios']" />
+        </div>
+      </article>
+    }
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="mb-10" [class.text-center]="centrado()">
+  @if (antetitulo()) {
+    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-laton">
+      {{ antetitulo() }}
+    </p>
+  }
+  <h2 class="text-3xl leading-tight md:text-4xl"
+      [class.text-papel]="oscuro()"
+      [class.text-tinta]="!oscuro()">
+    {{ titulo() }}
+  </h2>
+  <span class="mt-5 block h-px w-16 bg-laton" [class.mx-auto]="centrado()"></span>
+</div>

@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+@import '@openng/optimus-ui-tailwindcss';
+
+@theme {
+  --color-tinta: #0E1116;
+  --color-papel: #F6F2EA;
+  --color-laton: #C9A96A;
+  --color-hanko: #8A1C2B;
+  --color-texto: #141414;
+  --color-texto-suave: #5B5B63;
+  --color-linea: #D8D2C4;
+  --font-titulos: 'Shippori Mincho', serif;
+  --font-texto: 'Manrope', sans-serif;
+}
+
+@layer base {
+  body { @apply bg-papel text-texto font-texto; }
+  h1, h2, h3 { @apply font-titulos font-semibold; }
+}

@@ -1,0 +1,73 @@
+<form [formGroup]="form" (ngSubmit)="enviar()" novalidate
+      class="rounded-lg border border-linea bg-white/70 p-6 md:p-10">
+  <h3 class="mb-8 text-2xl text-tinta">{{ t.titulo[idioma.actual()] }}</h3>
+
+  <div class="grid gap-x-6 gap-y-5 md:grid-cols-2">
+    <!-- Nombre -->
+    <label class="flex flex-col gap-1.5">
+      <span class="text-sm font-semibold text-tinta">{{ t.nombre[idioma.actual()] }} *</span>
+      <input formControlName="nombre" autocomplete="name"
+             class="h-12 rounded-md border bg-white px-4 outline-none focus:border-laton focus:ring-2 focus:ring-laton/30"
+             [class.border-hanko]="mal('nombre')" [class.border-linea]="!mal('nombre')" />
+      <span class="min-h-5 text-xs text-hanko">@if (mal('nombre')) { {{ t.obligatorio[idioma.actual()] }} }</span>
+    </label>
+
+    <!-- Email -->
+    <label class="flex flex-col gap-1.5">
+      <span class="text-sm font-semibold text-tinta">{{ t.email[idioma.actual()] }} *</span>
+      <input type="email" formControlName="email" autocomplete="email"
+             class="h-12 rounded-md border bg-white px-4 outline-none focus:border-laton focus:ring-2 focus:ring-laton/30"
+             [class.border-hanko]="mal('email')" [class.border-linea]="!mal('email')" />
+      <span class="min-h-5 text-xs text-hanko">@if (mal('email')) { {{ t.emailMal[idioma.actual()] }} }</span>
+    </label>
+
+    <!-- Teléfono -->
+    <label class="flex flex-col gap-1.5">
+      <span class="text-sm font-semibold text-tinta">{{ t.telefono[idioma.actual()] }}</span>
+      <input type="tel" formControlName="telefono" autocomplete="tel"
+             class="h-12 rounded-md border border-linea bg-white px-4 outline-none focus:border-laton focus:ring-2 focus:ring-laton/30" />
+      <span class="min-h-5"></span>
+    </label>
+
+    <!-- Clase -->
+    <label class="flex flex-col gap-1.5">
+      <span class="text-sm font-semibold text-tinta">{{ t.clase[idioma.actual()] }}</span>
+      <select formControlName="clase"
+              class="h-12 rounded-md border border-linea bg-white px-4 outline-none focus:border-laton focus:ring-2 focus:ring-laton/30">
+        <option value="">{{ t.cualquiera[idioma.actual()] }}</option>
+        @for (c of clases; track c.id) {
+          <option [value]="c.nombre.es">{{ c.nombre[idioma.actual()] }}</option>
+        }
+      </select>
+      <span class="min-h-5"></span>
+    </label>
+
+    <!-- Mensaje -->
+    <label class="flex flex-col gap-1.5 md:col-span-2">
+      <span class="text-sm font-semibold text-tinta">{{ t.mensaje[idioma.actual()] }} *</span>
+      <textarea formControlName="mensaje" rows="5"
+                class="resize-y rounded-md border bg-white px-4 py-3 outline-none focus:border-laton focus:ring-2 focus:ring-laton/30"
+                [class.border-hanko]="mal('mensaje')" [class.border-linea]="!mal('mensaje')"></textarea>
+      <span class="min-h-5 text-xs text-hanko">@if (mal('mensaje')) { {{ t.obligatorio[idioma.actual()] }} }</span>
+    </label>
+
+    <!-- Trampa antibots (oculta) -->
+    <input formControlName="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    <!-- Privacidad -->
+    <label class="flex items-start gap-3 md:col-span-2">
+      <input type="checkbox" formControlName="privacidad" class="mt-1 h-4 w-4 shrink-0 accent-tinta" />
+      <span class="text-sm text-texto-suave" [class.text-hanko]="mal('privacidad')">{{ t.privacidad[idioma.actual()] }}</span>
+    </label>
+  </div>
+
+  <div class="mt-8 flex flex-wrap items-center gap-5">
+    <p-button type="submit" [label]="t.enviar[idioma.actual()]" [loading]="estado() === 'enviando'" />
+    @if (estado() === 'ok') {
+      <p class="text-sm font-semibold text-tinta" role="status">{{ t.ok[idioma.actual()] }}</p>
+    }
+    @if (estado() === 'error') {
+      <p class="text-sm font-semibold text-hanko" role="alert">{{ t.error[idioma.actual()] }}</p>
+    }
+  </div>
+</form>

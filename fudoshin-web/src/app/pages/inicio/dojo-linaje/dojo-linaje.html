@@ -1,0 +1,25 @@
+<section id="dojo" class="bg-papel">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:grid-cols-2">
+    <!-- Texto -->
+    <div>
+      <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]" [titulo]="t.titulo[idioma.actual()]" />
+      <blockquote class="border-l-2 border-laton pl-5 font-titulos text-2xl leading-snug text-tinta">
+        «{{ t.lema[idioma.actual()] }}»
+      </blockquote>
+      <p class="mt-8 text-texto-suave">{{ t.estilo[idioma.actual()] }}</p>
+    </div>
+
+    <!-- Línea de tiempo -->
+    <ol class="relative border-l border-linea pl-8">
+      @for (h of hitos; track h.anio) {
+        <li class="relative pb-10 last:pb-0">
+          <span class="absolute -left-[2.4rem] top-1 h-3 w-3 rounded-full border-2"
+                [class]="h.destacado ? 'border-laton bg-laton' : 'border-tinta bg-papel'"></span>
+          <p class="font-titulos text-3xl" [class]="h.destacado ? 'text-laton' : 'text-tinta'">{{ h.anio }}</p>
+          <p class="mt-1 font-semibold text-tinta">{{ h.titulo[idioma.actual()] }}</p>
+          <p class="mt-1 text-texto-suave">{{ h.texto[idioma.actual()] }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<section id="goyokun" class="bg-tinta text-papel">
+  <div class="mx-auto max-w-5xl px-5 py-24">
+    <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
+                       [titulo]="t.titulo[idioma.actual()]"
+                       [centrado]="true" [oscuro]="true" />
+
+    <p class="mx-auto -mt-4 mb-14 max-w-2xl text-center text-papel/70">{{ t.intro[idioma.actual()] }}</p>
+
+    <ol class="divide-y divide-papel/10 border-y border-papel/10">
+      @for (j of juramentos; track j.kanji) {
+        <li class="group flex items-center gap-8 py-6 md:gap-12">
+          <span class="w-12 shrink-0 text-center font-titulos text-4xl text-laton transition group-hover:scale-110 md:text-5xl">
+            {{ j.kanji }}
+          </span>
+          <span class="font-titulos text-xl md:text-3xl">{{ j.texto[idioma.actual()] }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

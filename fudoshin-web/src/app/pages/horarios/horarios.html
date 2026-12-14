@@ -1,0 +1,92 @@
+<app-page-header [antetitulo]="t.antetitulo[idioma.actual()]"
+                 [titulo]="t.titulo[idioma.actual()]"
+                 [texto]="t.texto[idioma.actual()]" [kanji]="'時'" />
+
+<section class="bg-papel">
+  <div class="mx-auto max-w-7xl px-5 py-16">
+
+    <!-- Leyenda -->
+    <ul class="mb-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-texto-suave">
+      @for (tipo of tipos; track tipo) {
+        <li class="flex items-center gap-2">
+          <span class="h-3 w-3 rounded-sm" [class]="colorLeyenda[tipo]"></span>
+          {{ t.leyenda[tipo][idioma.actual()] }}
+        </li>
+      }
+    </ul>
+
+    <!-- Escritorio: tabla semanal -->
+    <div class="hidden overflow-hidden rounded-lg border border-linea lg:block">
+      <table class="w-full table-fixed border-collapse text-sm">
+        <colgroup>
+          <col class="w-32" />
+          @for (d of dias; track d.id) { <col /> }
+        </colgroup>
+        <thead class="bg-tinta text-papel">
+          <tr>
+            <th class="px-4 py-4 text-left text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+              {{ t.hora[idioma.actual()] }}
+            </th>
+            @for (d of dias; track d.id) {
+              <th class="px-3 py-4 text-left font-titulos text-base font-normal">{{ d.nombre[idioma.actual()] }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (f of franjas; track f) {
+            <tr class="border-t border-linea even:bg-white/40">
+              <th class="px-4 py-3 text-left align-top font-titulos text-base font-normal tabular-nums text-tinta">{{ f }}</th>
+              @for (d of dias; track d.id) {
+                <td class="px-2 py-2 align-top">
+                  <div class="flex flex-col gap-2">
+                    @for (s of celda(d.id, f); track $index) {
+                      <div class="min-h-14 rounded border-l-4 px-3 py-2" [class]="estilos[s.tipo]">
+                        <p class="font-semibold leading-snug">{{ s.grupo[idioma.actual()] }}</p>
+                        @if (edad(s.grupoId); as e) {
+                          <p class="mt-0.5 text-xs text-texto-suave">{{ e }}</p>
+                        }
+                      </div>
+                    }
+                  </div>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Móvil y tablet: un bloque por día -->
+    <div class="grid gap-6 sm:grid-cols-2 lg:hidden">
+      @for (d of dias; track d.id) {
+        <div class="overflow-hidden rounded-lg border border-linea bg-white/60">
+          <h2 class="bg-tinta px-5 py-3 font-titulos text-lg text-papel">{{ d.nombre[idioma.actual()] }}</h2>
+          <ul class="divide-y divide-linea">
+            @for (s of delDia(d.id); track $index) {
+              <li class="grid grid-cols-[100px_1fr] items-start gap-4 border-l-4 px-4 py-3" [class]="estilos[s.tipo]">
+                <span class="font-titulos tabular-nums text-tinta">{{ s.inicio }}–{{ s.fin }}</span>
+                <span>
+                  <span class="block font-semibold leading-snug">{{ s.grupo[idioma.actual()] }}</span>
+                  @if (edad(s.grupoId); as e) {
+                    <span class="block text-xs text-texto-suave">{{ e }}</span>
+                  }
+                </span>
+              </li>
+            } @empty {
+              <li class="px-5 py-4 text-texto-suave">{{ t.sinClases[idioma.actual()] }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-texto-suave">{{ t.nota[idioma.actual()] }}</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <p-button [label]="UI.pruebaGratis[idioma.actual()]"
+                [routerLink]="['/', idioma.actual()]" fragment="contacto" />
+      <p-button [label]="UI.precios[idioma.actual()]" [outlined]="true"
+                [routerLink]="['/', idioma.actual()]" fragment="precios" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<header class="sticky top-0 z-50 bg-tinta/95 text-papel backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
+    <a [routerLink]="['/', idioma.actual()]" class="flex items-center gap-3">
+      <span class="font-titulos text-xl tracking-wide">Fudoshin Dojo</span>
+      <span class="hidden text-xs uppercase tracking-[0.2em] text-laton sm:inline">Gràcia</span>
+    </a>
+
+    <!-- Menú de escritorio -->
+    <nav class="hidden items-center gap-6 lg:flex">
+      @for (e of enlaces; track e.ruta) {
+        <a [routerLink]="['/', idioma.actual(), e.ruta]"
+           routerLinkActive="text-laton"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="text-sm transition-colors hover:text-laton">
+          {{ e.texto[idioma.actual()] }}
+        </a>
+      }
+      <a [routerLink]="['/', idioma.actual()]" fragment="contacto"
+         class="text-sm transition-colors hover:text-laton">
+        {{ UI.contacto[idioma.actual()] }}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <p-selectbutton [options]="opcionesIdioma" optionLabel="label" optionValue="value"
+                      [allowEmpty]="false" size="small"
+                      [ngModel]="idioma.actual()" (ngModelChange)="cambiarIdioma($event)" />
+
+      <p-button [label]="UI.pruebaGratis[idioma.actual()]" size="small"
+                styleClass="hidden md:inline-flex"
+                [routerLink]="['/', idioma.actual()]" fragment="contacto" />
+
+      <!-- Botón del menú en móvil -->
+      <button type="button" class="p-2 lg:hidden" aria-label="Menú" (click)="menuAbierto.set(true)">
+        <span class="block h-0.5 w-6 bg-papel"></span>
+        <span class="mt-1.5 block h-0.5 w-6 bg-papel"></span>
+        <span class="mt-1.5 block h-0.5 w-6 bg-papel"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menú lateral en móvil -->
+<p-drawer [visible]="menuAbierto()" (visibleChange)="menuAbierto.set($event)" position="right">
+  <nav class="flex flex-col gap-4 text-lg">
+    @for (e of enlaces; track e.ruta) {
+      <a [routerLink]="['/', idioma.actual(), e.ruta]" (click)="menuAbierto.set(false)">
+        {{ e.texto[idioma.actual()] }}
+      </a>
+    }
+    <a [routerLink]="['/', idioma.actual()]" fragment="contacto" (click)="menuAbierto.set(false)">
+      {{ UI.contacto[idioma.actual()] }}
+    </a>
+  </nav>
+</p-drawer>

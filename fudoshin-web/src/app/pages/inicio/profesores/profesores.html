@@ -1,0 +1,50 @@
+<section id="profesores" class="bg-papel">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
+                       [titulo]="t.titulo[idioma.actual()]" [centrado]="true" />
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      @for (p of profesores; track p.id) {
+        <article class="row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white/60"
+                 [class.opacity-60]="p.porConfirmar">
+
+          <!-- 1. Foto o iniciales -->
+          <div class="relative bg-tinta" [class.aspect-square]="p.foto" [class.h-36]="!p.foto">
+            @if (p.foto && !sinFoto().has(p.id)) {
+              <img [src]="p.foto" [alt]="p.nombre" loading="lazy" (error)="fotoFallida(p.id)"
+                   class="h-full w-full object-cover" />
+            } @else {
+              <div class="flex h-full w-full items-center justify-center font-titulos text-5xl text-laton">
+                {{ iniciales(p) }}
+              </div>
+            }
+          </div>
+
+          <!-- 2. Disciplinas -->
+          <p class="px-6 pt-5 text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+            @for (d of p.disciplinas; track d; let ultimo = $last) {
+              {{ disciplinas[d][idioma.actual()] }}@if (!ultimo) {, }
+            }
+          </p>
+
+          <!-- 3. Nombre -->
+          <h3 class="px-6 pt-1 text-xl leading-snug text-tinta">
+            {{ p.porConfirmar ? POR_CONFIRMAR[idioma.actual()] : p.nombre }}
+          </h3>
+
+          <!-- 4. Grados -->
+          <ul class="space-y-0.5 px-6 pt-2 text-sm font-medium text-tinta">
+            @for (g of p.grados; track $index) {
+              <li>{{ g[idioma.actual()] }}</li>
+            }
+          </ul>
+
+          <!-- 5. Bio -->
+          <p class="px-6 pb-6 pt-3 text-sm text-texto-suave">
+            @if (!p.porConfirmar) { {{ p.bio[idioma.actual()] }} }
+          </p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

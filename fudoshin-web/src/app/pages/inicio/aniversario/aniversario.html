@@ -1,0 +1,30 @@
+<section class="relative overflow-hidden bg-tinta text-papel">
+  <!-- "10" gigante de fondo -->
+  <span aria-hidden="true"
+        class="pointer-events-none absolute -left-6 top-1/2 -translate-y-1/2 select-none font-titulos text-[16rem] leading-none text-laton/10 md:text-[22rem]">
+    {{ anios }}
+  </span>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-laton">
+        {{ a.apertura }} – {{ a.actual }}
+      </p>
+      <h2 class="text-4xl md:text-5xl">{{ a.tituloFranja[idioma.actual()] }}</h2>
+      <p class="mt-5 max-w-xl text-lg text-papel/75">{{ a.textoFranja[idioma.actual()] }}</p>
+    </div>
+
+    <!-- Eventos del aniversario -->
+    <div class="space-y-4">
+      @for (e of a.eventos; track $index) {
+        <article class="rounded-lg border border-laton/40 bg-papel/5 p-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+            {{ e.fecha ? formatearFecha(e.fecha) : t.proximamente[idioma.actual()] }}
+          </p>
+          <h3 class="mt-2 text-xl">{{ e.titulo[idioma.actual()] }}</h3>
+          <p class="mt-2 text-papel/70">{{ e.detalle[idioma.actual()] }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

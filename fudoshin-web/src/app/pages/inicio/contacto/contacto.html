@@ -1,0 +1,68 @@
+<section id="contacto" class="scroll-mt-20 bg-papel">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2">
+    <div>
+      <app-section-title
+        [antetitulo]="t.antetitulo[idioma.actual()]"
+        [titulo]="t.titulo[idioma.actual()]"
+      />
+      <p class="mb-10 max-w-md text-texto-suave">{{ c.intro[idioma.actual()] }}</p>
+
+      <dl class="space-y-6">
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+            {{ t.direccion[idioma.actual()] }}
+          </dt>
+          <dd class="mt-1 text-lg text-tinta">
+            @for (linea of c.direccion; track linea) {
+              <span class="block">{{ linea }}</span>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+            {{ t.telefonos[idioma.actual()] }}
+          </dt>
+          <dd class="mt-1 flex flex-col text-lg">
+            @for (tel of c.telefonos; track tel.tel) {
+              <a [href]="'tel:' + tel.tel" class="w-fit text-tinta hover:text-laton">{{
+                tel.texto
+              }}</a>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+            {{ t.email[idioma.actual()] }}
+          </dt>
+          <dd class="mt-1 text-lg">
+            <a [href]="'mailto:' + c.email" class="break-all text-tinta hover:text-laton">{{
+              c.email
+            }}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a [href]="whatsapp" target="_blank" rel="noopener">
+          <p-button [label]="t.whatsapp[idioma.actual()]" size="large" />
+        </a>
+        <a [href]="'tel:' + c.telefonos[0].tel">
+          <p-button [label]="t.llamar[idioma.actual()]" size="large" [outlined]="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="min-h-[380px] overflow-hidden rounded-lg border border-linea">
+      <iframe
+        [src]="mapa"
+        [title]="t.mapa[idioma.actual()]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-full min-h-[380px] w-full grayscale-[60%] contrast-[1.05]"
+      ></iframe>
+    </div>
+  </div>
+  <div class="mx-auto max-w-6xl px-5 pb-24">
+    <app-formulario-contacto />
+  </div>
+</section>
