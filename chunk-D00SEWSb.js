@@ -1,1 +1,0 @@
-import{bt as Ms,nn as ce}from"./main-U77VN4TG.js";var o=class a{actual=Ms(`es`);fijar(t){this.actual.set(t),document.documentElement.lang=t}static ɵfac=function(r){return new(r||a)};static ɵprov=ce({token:a,factory:a.ɵfac,providedIn:`root`})};export{o as t};
