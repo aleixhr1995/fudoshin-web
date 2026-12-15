@@ -27,24 +27,14 @@
 <!-- Vídeos -->
 <section class="border-t border-linea bg-niebla">
   <div class="mx-auto max-w-6xl px-5 py-20">
-    <app-section-title [antetitulo]="t.videos[idioma.actual()]" [titulo]="t.videos[idioma.actual()]" />
+    <app-section-title [antetitulo]="t.videos[idioma.actual()]" [titulo]="t.entrenos[idioma.actual()]" />
 
     <div class="grid gap-6 md:grid-cols-2">
-      @for (v of videos; track $index) {
+      @for (v of videos; track v.src) {
         <figure class="overflow-hidden rounded-lg border border-linea bg-white shadow-sm">
-          <div class="relative aspect-video bg-niebla">
-            @if (v.url) {
-              <iframe [src]="urlSegura(v.url)" [title]="v.titulo[idioma.actual()]"
-                      class="absolute inset-0 h-full w-full" loading="lazy"
-                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            } @else {
-              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <span aria-hidden="true" lang="ja" class="font-kanji text-6xl text-azul/20">道</span>
-                <span class="rounded-full bg-azul-claro px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
-                  {{ t.proximamente[idioma.actual()] }}
-                </span>
-              </div>
-            }
+          <div class="relative aspect-video bg-tinta">
+            <video [src]="v.src" [poster]="v.poster" controls preload="none" playsinline
+                   class="absolute inset-0 h-full w-full object-contain"></video>
           </div>
           <figcaption class="border-t border-linea px-5 py-4 font-semibold text-tinta">{{ v.titulo[idioma.actual()] }}</figcaption>
         </figure>
@@ -52,6 +42,7 @@
     </div>
   </div>
 </section>
+
 <!-- Visor a pantalla completa -->
 @if (fotoActual(); as f) {
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-tinta/95 p-4" (click)="cerrar()"

@@ -1,5 +1,4 @@
 import { Component, computed, HostListener, inject, signal } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Idioma } from '../../core/i18n/idioma';
 import { FOTOS, VIDEOS } from '../../core/data/galeria';
 import { PageHeader } from '../../shared/page-header/page-header';
@@ -12,7 +11,6 @@ import { SectionTitle } from '../../shared/section-title/section-title';
 })
 export class Galeria {
   protected readonly idioma = inject(Idioma);
-  private readonly sanitizer = inject(DomSanitizer);
 
   protected readonly fotos = FOTOS;
   protected readonly videos = VIDEOS;
@@ -27,7 +25,7 @@ export class Galeria {
     fotos: { es: 'Fotos', ca: 'Fotos' },
     videos: { es: 'Vídeos', ca: 'Vídeos' },
     momentos: { es: 'Momentos del dojo', ca: 'Moments del dojo' },
-    proximamente: { es: 'Próximamente', ca: 'Properament' },
+    entrenos: { es: 'Katas y competiciones', ca: 'Katas i competicions' },
     cerrar: { es: 'Cerrar', ca: 'Tancar' },
     anterior: { es: 'Anterior', ca: 'Anterior' },
     siguiente: { es: 'Siguiente', ca: 'Següent' },
@@ -55,10 +53,6 @@ export class Galeria {
     if (e.key === 'Escape') this.cerrar();
     if (e.key === 'ArrowRight') this.mover(1);
     if (e.key === 'ArrowLeft') this.mover(-1);
-  }
-
-  protected urlSegura(url: string): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
   protected ocultar(evento: Event) {
