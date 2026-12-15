@@ -40,13 +40,13 @@ export class Horarios {
   protected readonly tipos: TipoSesion[] = ['clase', 'reservado', 'sala-abierta'];
 
   protected readonly estilos: Record<TipoSesion, string> = {
-    clase: 'border-l-laton bg-white',
-    reservado: 'border-l-linea bg-[#EFE9DD] text-texto-suave',
-    'sala-abierta': 'border-l-tinta bg-tinta/5',
+    clase: 'border-l-azul bg-azul-claro',
+    reservado: 'border-l-linea bg-niebla text-texto-suave',
+    'sala-abierta': 'border-l-tinta bg-white shadow-sm',
   };
 
   protected readonly colorLeyenda: Record<TipoSesion, string> = {
-    clase: 'bg-laton',
+    clase: 'bg-azul',
     reservado: 'bg-linea',
     'sala-abierta': 'bg-tinta',
   };

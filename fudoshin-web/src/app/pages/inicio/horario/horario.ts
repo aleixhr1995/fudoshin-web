@@ -41,8 +41,8 @@ export class Horario {
   }
 
   protected readonly estilos: Record<TipoSesion, string> = {
-    clase: 'border-l-laton bg-white/70',
-    reservado: 'border-l-linea bg-linea/30 text-texto-suave',
-    'sala-abierta': 'border-l-tinta bg-tinta/5',
+    clase: 'border-l-azul bg-white shadow-sm',
+    reservado: 'border-l-linea bg-white/50 text-texto-suave',
+    'sala-abierta': 'border-l-tinta bg-white shadow-sm',
   };
 }

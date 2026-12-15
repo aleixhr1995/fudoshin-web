@@ -1,19 +1,21 @@
-<section class="relative overflow-hidden bg-tinta text-papel">
-  <!-- Kanji de fondo: 不動心 (fudoshin, "mente inamovible") -->
+<section class="relative overflow-hidden bg-white">
+  <!-- Kanji de fondo a pincel: 不動心 (fudoshin, "mente inamovible") -->
   <span aria-hidden="true"
-        class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-titulos text-[18rem] leading-none text-papel/5 [writing-mode:vertical-rl] md:text-[24rem]">
+        class="pointer-events-none absolute -left-6 top-1/2 -translate-y-1/2 select-none font-kanji text-[14rem] leading-none text-azul/[0.06] [writing-mode:vertical-rl] md:text-[20rem]">
     不動心
   </span>
 
-  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-[1fr_auto] md:py-32">
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+    <!-- Texto -->
     <div>
-      <p class="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-laton">
+      <p class="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-azul-oscuro">
+        <span class="h-px w-10 bg-azul"></span>
         {{ t.antetitulo[idioma.actual()] }}
       </p>
-      <h1 class="max-w-2xl text-5xl leading-[1.05] md:text-7xl">
+      <h1 class="max-w-xl text-3xl leading-[1.25] md:text-5xl md:leading-[1.2]">
         {{ t.titulo[idioma.actual()] }}
       </h1>
-      <p class="mt-6 max-w-xl text-lg text-papel/75">
+      <p class="mt-6 max-w-lg text-lg text-texto-suave">
         {{ aniversario.lineaHero[idioma.actual()] }}
       </p>
 
@@ -21,17 +23,23 @@
         <p-button [label]="UI.pruebaGratis[idioma.actual()]" size="large"
                   [routerLink]="['/', idioma.actual()]" fragment="contacto" />
         <p-button [label]="UI.verHorarios[idioma.actual()]" size="large" [outlined]="true"
-                  styleClass="!border-papel/40 !text-papel hover:!bg-papel/10"
                   [routerLink]="['/', idioma.actual(), 'horarios']" />
       </div>
     </div>
 
-    <!-- Sello de los 10 años -->
-    <div class="mx-auto flex h-44 w-44 rotate-[-8deg] flex-col items-center justify-center rounded-full border-2 border-laton text-laton shadow-[0_0_0_6px_rgba(201,169,106,0.15)] md:h-52 md:w-52">
-      <span class="font-titulos text-6xl leading-none md:text-7xl">{{ anios }}</span>
-      <span class="mt-1 text-sm font-semibold uppercase tracking-[0.25em]">{{ UI.anios[idioma.actual()] }}</span>
-      <span class="mt-2 h-px w-12 bg-laton/60"></span>
-      <span class="mt-2 text-xs tracking-[0.2em]">{{ aniversario.apertura }} · {{ aniversario.actual }}</span>
+    <!-- Logo con el sello de los 10 años -->
+    <div class="relative mx-auto w-64 md:w-full md:max-w-sm">
+      <img src="img/logo.png" alt="Logo de Fudoshin Dojo" class="w-full object-contain" />
+
+      <div class="absolute -bottom-4 -right-2 flex h-28 w-28 rotate-[-10deg] flex-col items-center justify-center rounded-full bg-azul text-white shadow-[0_0_0_6px_white,0_10px_30px_rgba(45,59,245,0.35)] md:h-36 md:w-36">
+        <span class="font-titulos text-4xl leading-none md:text-5xl">{{ anios }}</span>
+        <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.25em] md:text-xs">{{ UI.anios[idioma.actual()] }}</span>
+        <span class="mt-1.5 h-px w-10 bg-white/50"></span>
+        <span class="mt-1.5 text-[10px] tracking-[0.15em]">{{ aniversario.apertura }} · {{ aniversario.actual }}</span>
+      </div>
     </div>
   </div>
+
+  <!-- Línea inferior -->
+  <div class="h-px bg-linea"></div>
 </section>

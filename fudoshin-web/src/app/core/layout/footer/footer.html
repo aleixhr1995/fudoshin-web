@@ -1,21 +1,33 @@
-<footer class="bg-tinta text-papel">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
+<footer class="bg-tinta text-white">
+  <!-- Franja azul superior, como el borde de los pétalos -->
+  <div class="h-1 bg-azul"></div>
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-4">
     <!-- Marca -->
     <div class="md:col-span-2">
-      <p class="font-titulos text-2xl">Fudoshin Dojo</p>
-      <p class="mt-3 max-w-sm text-papel/70">{{ t.lema[idioma.actual()] }}</p>
-      <span class="mt-5 inline-block rounded-full border border-laton px-3 py-1 text-xs uppercase tracking-[0.2em] text-laton">
+      <div class="flex items-center gap-4">
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1.5">
+          <img src="img/logo.png" alt="" class="h-full w-full object-contain" />
+        </span>
+        <span class="flex flex-col">
+          <span class="font-titulos text-base uppercase tracking-[0.12em]">Fudoshin Dojo</span>
+          <span class="mt-1 text-[10px] uppercase tracking-[0.25em] text-white/60">{{ UI.escuela[idioma.actual()] }}</span>
+        </span>
+      </div>
+      <p class="mt-6 max-w-sm text-white/70">{{ t.lema[idioma.actual()] }}</p>
+      <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-white/80">
+        <span class="h-2 w-2 rounded-full bg-azul"></span>
         {{ aniversario.apertura }} – {{ aniversario.actual }} · {{ aniversario.sello[idioma.actual()] }}
       </span>
     </div>
 
     <!-- Navegar -->
     <div>
-      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-laton">{{ t.navegar[idioma.actual()] }}</p>
-      <ul class="space-y-2">
+      <p class="mb-5 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.navegar[idioma.actual()] }}</p>
+      <ul class="space-y-2.5">
         @for (e of enlaces; track e.ruta) {
           <li>
-            <a [routerLink]="['/', idioma.actual(), e.ruta]" class="text-papel/80 hover:text-laton">
+            <a [routerLink]="['/', idioma.actual(), e.ruta]" class="text-white/70 transition-colors hover:text-white">
               {{ e.texto[idioma.actual()] }}
             </a>
           </li>
@@ -25,31 +37,31 @@
 
     <!-- Contacto -->
     <div>
-      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-laton">{{ t.contacto[idioma.actual()] }}</p>
-      <address class="space-y-2 not-italic text-papel/80">
+      <p class="mb-5 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.contacto[idioma.actual()] }}</p>
+      <address class="space-y-2 not-italic text-white/70">
         @for (linea of c.direccion; track linea) {
           <p>{{ linea }}</p>
         }
         @for (tel of c.telefonos; track tel.tel) {
-          <p><a [href]="'tel:' + tel.tel" class="hover:text-laton">{{ tel.texto }}</a></p>
+          <p><a [href]="'tel:' + tel.tel" class="transition-colors hover:text-white">{{ tel.texto }}</a></p>
         }
-        <p><a [href]="'mailto:' + c.email" class="break-all hover:text-laton">{{ c.email }}</a></p>
-        <p><a [href]="c.mapaUrl" target="_blank" rel="noopener" class="text-laton underline-offset-4 hover:underline">
+        <p><a [href]="'mailto:' + c.email" class="break-all transition-colors hover:text-white">{{ c.email }}</a></p>
+        <p><a [href]="c.mapaUrl" target="_blank" rel="noopener" class="font-semibold text-white underline decoration-azul decoration-2 underline-offset-4">
           {{ t.comoLlegar[idioma.actual()] }}
         </a></p>
       </address>
 
-      <p class="mb-3 mt-6 text-xs uppercase tracking-[0.2em] text-laton">{{ t.siguenos[idioma.actual()] }}</p>
+      <p class="mb-4 mt-8 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.siguenos[idioma.actual()] }}</p>
       <div class="flex gap-4">
         @for (r of c.redes; track r.url) {
-          <a [href]="r.url" target="_blank" rel="noopener" class="text-papel/80 hover:text-laton">{{ r.nombre }}</a>
+          <a [href]="r.url" target="_blank" rel="noopener" class="text-white/70 transition-colors hover:text-white">{{ r.nombre }}</a>
         }
       </div>
     </div>
   </div>
 
-  <div class="border-t border-papel/10">
-    <p class="mx-auto max-w-6xl px-5 py-5 text-xs text-papel/50">
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-5 py-5 text-xs text-white/50">
       © {{ anio }} {{ c.nombre }}. {{ t.derechos[idioma.actual()] }}
     </p>
   </div>

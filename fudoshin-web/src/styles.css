@@ -2,25 +2,33 @@
 @import '@openng/optimus-ui-tailwindcss';
 
 @theme {
-  --color-tinta: #0e1116;
-  --color-papel: #f6f2ea;
-  --color-laton: #c9a96a;
-  --color-hanko: #8a1c2b;
-  --color-texto: #141414;
-  --color-texto-suave: #5b5b63;
-  --color-linea: #d8d2c4;
-  --font-titulos: 'Shippori Mincho', serif;
+  --color-tinta: #0B0B0F;
+  --color-papel: #FFFFFF;
+  --color-niebla: #F4F5FA;
+  --color-azul: #2D3BF5;
+  --color-azul-oscuro: #1E2BC9;
+  --color-azul-claro: #EEF0FF;
+  --color-texto: #111114;
+  --color-texto-suave: #5A5D6B;
+  --color-linea: #E4E6EE;
+
+  /* Provisionales: se borran cuando ninguna sección los use */
+  --color-laton: var(--color-azul-oscuro);
+  --color-hanko: var(--color-tinta);
+
+  --font-titulos: 'Michroma', sans-serif;
+  --font-kanji: 'Yuji Syuku', serif;
   --font-texto: 'Manrope', sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-papel text-texto font-texto;
+    @apply bg-papel text-texto font-texto antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-titulos font-semibold;
+    @apply font-titulos font-normal uppercase tracking-wide text-tinta;
   }
 }
 
@@ -31,6 +39,8 @@
 .aparecer.visible {
   animation: aparecer 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+
 
 @keyframes aparecer {
   from {

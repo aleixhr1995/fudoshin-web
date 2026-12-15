@@ -1,40 +1,63 @@
-<header class="sticky top-0 z-50 bg-tinta/95 text-papel backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
+<header class="sticky top-0 z-50 border-b border-linea bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
+    <!-- Logo y nombre -->
     <a [routerLink]="['/', idioma.actual()]" class="flex items-center gap-3">
-      <span class="font-titulos text-xl tracking-wide">Fudoshin Dojo</span>
-      <span class="hidden text-xs uppercase tracking-[0.2em] text-laton sm:inline">Gràcia</span>
+      <img src="img/logo.png" alt="Fudoshin Dojo" class="h-12 w-12 object-contain" />
+      <span class="flex flex-col">
+        <span class="font-titulos text-sm uppercase tracking-[0.12em] text-tinta"
+          >Fudoshin Dojo</span
+        >
+        <span class="hidden text-[10px] uppercase tracking-[0.25em] text-texto-suave sm:block">{{
+          UI.escuela[idioma.actual()]
+        }}</span>
+      </span>
     </a>
 
     <!-- Menú de escritorio -->
-    <nav class="hidden items-center gap-6 lg:flex">
+    <nav class="hidden items-center gap-7 lg:flex">
       @for (e of enlaces; track e.ruta) {
-        <a [routerLink]="['/', idioma.actual(), e.ruta]"
-           routerLinkActive="text-laton"
-           [routerLinkActiveOptions]="{ exact: true }"
-           class="text-sm transition-colors hover:text-laton">
+        <a
+          [routerLink]="['/', idioma.actual(), e.ruta]"
+          routerLinkActive="!text-azul after:!scale-x-100"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="relative py-1 text-sm font-medium text-texto-suave transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-azul after:transition-transform hover:text-tinta hover:after:scale-x-100"
+        >
           {{ e.texto[idioma.actual()] }}
         </a>
       }
-      <a [routerLink]="['/', idioma.actual()]" fragment="contacto"
-         class="text-sm transition-colors hover:text-laton">
+      <a
+        [routerLink]="['/', idioma.actual()]"
+        fragment="contacto"
+        class="relative py-1 text-sm font-medium text-texto-suave transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-azul after:transition-transform hover:text-tinta hover:after:scale-x-100"
+      >
         {{ UI.contacto[idioma.actual()] }}
       </a>
     </nav>
 
     <div class="flex items-center gap-3">
-      <p-selectbutton [options]="opcionesIdioma" optionLabel="label" optionValue="value"
-                      [allowEmpty]="false" size="small"
-                      [ngModel]="idioma.actual()" (ngModelChange)="cambiarIdioma($event)" />
+      <p-selectbutton
+        [options]="opcionesIdioma"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        size="small"
+        [ngModel]="idioma.actual()"
+        (ngModelChange)="cambiarIdioma($event)"
+      />
 
-      <p-button [label]="UI.pruebaGratis[idioma.actual()]" size="small"
-                styleClass="hidden md:inline-flex"
-                [routerLink]="['/', idioma.actual()]" fragment="contacto" />
+      <p-button
+        [label]="UI.pruebaGratis[idioma.actual()]"
+        size="small"
+        styleClass="hidden md:inline-flex"
+        [routerLink]="['/', idioma.actual()]"
+        fragment="contacto"
+      />
 
       <!-- Botón del menú en móvil -->
       <button type="button" class="p-2 lg:hidden" aria-label="Menú" (click)="menuAbierto.set(true)">
-        <span class="block h-0.5 w-6 bg-papel"></span>
-        <span class="mt-1.5 block h-0.5 w-6 bg-papel"></span>
-        <span class="mt-1.5 block h-0.5 w-6 bg-papel"></span>
+        <span class="block h-0.5 w-6 bg-tinta"></span>
+        <span class="mt-1.5 block h-0.5 w-6 bg-tinta"></span>
+        <span class="mt-1.5 block h-0.5 w-6 bg-tinta"></span>
       </button>
     </div>
   </div>
@@ -42,13 +65,27 @@
 
 <!-- Menú lateral en móvil -->
 <p-drawer [visible]="menuAbierto()" (visibleChange)="menuAbierto.set($event)" position="right">
-  <nav class="flex flex-col gap-4 text-lg">
+  <ng-template #header>
+    <img src="img/logo.png" alt="Fudoshin Dojo" class="h-10 w-10 object-contain" />
+  </ng-template>
+  <nav class="flex flex-col gap-1">
     @for (e of enlaces; track e.ruta) {
-      <a [routerLink]="['/', idioma.actual(), e.ruta]" (click)="menuAbierto.set(false)">
+      <a
+        [routerLink]="['/', idioma.actual(), e.ruta]"
+        routerLinkActive="!border-azul !text-azul"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="border-l-2 border-transparent py-3 pl-4 font-titulos text-sm uppercase tracking-[0.12em] text-tinta"
+        (click)="menuAbierto.set(false)"
+      >
         {{ e.texto[idioma.actual()] }}
       </a>
     }
-    <a [routerLink]="['/', idioma.actual()]" fragment="contacto" (click)="menuAbierto.set(false)">
+    <a
+      [routerLink]="['/', idioma.actual()]"
+      fragment="contacto"
+      class="border-l-2 border-transparent py-3 pl-4 font-titulos text-sm uppercase tracking-[0.12em] text-tinta"
+      (click)="menuAbierto.set(false)"
+    >
       {{ UI.contacto[idioma.actual()] }}
     </a>
   </nav>

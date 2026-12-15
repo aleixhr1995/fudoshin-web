@@ -2,19 +2,20 @@
                  [titulo]="t.titulo[idioma.actual()]"
                  [texto]="t.texto[idioma.actual()]" [kanji]="'空手'" />
 
-<div class="bg-papel">
+<div class="bg-white">
   <div class="mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-2">
     @for (c of clases; track c.id) {
       <article [id]="c.id"
-               class="row-span-4 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white/70 transition hover:border-laton hover:shadow-lg">
+               class="row-span-4 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white shadow-sm transition hover:border-azul hover:shadow-[0_12px_30px_rgba(45,59,245,0.12)]">
 
         <!-- 1. Cabecera -->
-        <div class="flex items-center justify-between gap-4 bg-tinta px-6 py-5 text-papel">
+        <div class="flex items-center justify-between gap-4 border-b border-linea bg-niebla px-6 py-5">
           <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">{{ c.edad[idioma.actual()] }}</p>
-            <h2 class="mt-1 text-2xl leading-tight">{{ c.nombre[idioma.actual()] }}</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">{{ c.edad[idioma.actual()] }}</p>
+            <h2 class="mt-2 text-lg leading-snug md:text-xl">{{ c.nombre[idioma.actual()] }}</h2>
           </div>
-          <span aria-hidden="true" class="w-20 shrink-0 text-right font-titulos text-3xl text-laton/80">{{ kanji[c.disciplina] }}</span>
+          <span aria-hidden="true" lang="ja"
+                class="shrink-0 text-right font-kanji text-4xl leading-none text-azul">{{ kanji[c.disciplina] }}</span>
         </div>
 
         <!-- 2. Descripción -->
@@ -28,7 +29,7 @@
           </div>
           <div class="grid grid-cols-[110px_1fr] gap-4">
             <dt class="text-texto-suave">{{ t.precio[idioma.actual()] }}</dt>
-            <dd class="font-semibold text-tinta">{{ precio(c) }}</dd>
+            <dd class="font-semibold text-azul-oscuro">{{ precio(c) }}</dd>
           </div>
         </dl>
 

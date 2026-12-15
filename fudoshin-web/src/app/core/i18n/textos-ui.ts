@@ -14,4 +14,5 @@ export const UI = {
   pruebaGratis: { es: 'Clase de prueba gratuita', ca: 'Classe de prova gratuïta' },
   verHorarios: { es: 'Ver horarios', ca: 'Veure horaris' },
   anios: { es: 'años', ca: 'anys' },
+  escuela: { es: 'Escuela de artes marciales', ca: "Escola d'arts marcials" },
 } satisfies Record<string, Texto>;

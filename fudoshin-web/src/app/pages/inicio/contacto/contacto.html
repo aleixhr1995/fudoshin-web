@@ -1,4 +1,4 @@
-<section id="contacto" class="scroll-mt-20 bg-papel">
+<section id="contacto" class="scroll-mt-20 bg-white">
   <div class="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2">
     <div>
       <app-section-title
@@ -8,8 +8,8 @@
       <p class="mb-10 max-w-md text-texto-suave">{{ c.intro[idioma.actual()] }}</p>
 
       <dl class="space-y-6">
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+        <div class="border-l-2 border-azul pl-4">
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
             {{ t.direccion[idioma.actual()] }}
           </dt>
           <dd class="mt-1 text-lg text-tinta">
@@ -18,26 +18,22 @@
             }
           </dd>
         </div>
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+        <div class="border-l-2 border-azul pl-4">
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
             {{ t.telefonos[idioma.actual()] }}
           </dt>
           <dd class="mt-1 flex flex-col text-lg">
             @for (tel of c.telefonos; track tel.tel) {
-              <a [href]="'tel:' + tel.tel" class="w-fit text-tinta hover:text-laton">{{
-                tel.texto
-              }}</a>
+              <a [href]="'tel:' + tel.tel" class="w-fit text-tinta transition hover:text-azul">{{ tel.texto }}</a>
             }
           </dd>
         </div>
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">
+        <div class="border-l-2 border-azul pl-4">
+          <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
             {{ t.email[idioma.actual()] }}
           </dt>
           <dd class="mt-1 text-lg">
-            <a [href]="'mailto:' + c.email" class="break-all text-tinta hover:text-laton">{{
-              c.email
-            }}</a>
+            <a [href]="'mailto:' + c.email" class="break-all text-tinta transition hover:text-azul">{{ c.email }}</a>
           </dd>
         </div>
       </dl>
@@ -52,13 +48,13 @@
       </div>
     </div>
 
-    <div class="min-h-[380px] overflow-hidden rounded-lg border border-linea">
+    <div class="min-h-[380px] overflow-hidden rounded-lg border border-linea shadow-sm">
       <iframe
         [src]="mapa"
         [title]="t.mapa[idioma.actual()]"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
-        class="h-full min-h-[380px] w-full grayscale-[60%] contrast-[1.05]"
+        class="h-full min-h-[380px] w-full grayscale-[30%]"
       ></iframe>
     </div>
   </div>

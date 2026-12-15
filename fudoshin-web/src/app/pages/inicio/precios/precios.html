@@ -1,12 +1,17 @@
-<section id="precios" class="border-y border-linea bg-[#EFE9DD]">
+<section id="precios" class="border-y border-linea bg-niebla">
   <div class="mx-auto max-w-5xl px-5 py-24">
-    <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
-                       [titulo]="t.titulo[idioma.actual()]" [centrado]="true" />
+    <app-section-title
+      [antetitulo]="t.antetitulo[idioma.actual()]"
+      [titulo]="t.titulo[idioma.actual()]"
+      [centrado]="true"
+    />
 
     <!-- Tabla de cuotas -->
-    <div class="overflow-x-auto rounded-lg border border-linea bg-white/70">
+    <div class="overflow-x-auto rounded-lg border border-linea bg-white shadow-sm">
       <table class="w-full text-left">
-        <thead class="border-b border-linea text-xs uppercase tracking-[0.15em] text-texto-suave">
+        <thead
+          class="border-b-2 border-azul bg-azul-claro text-xs uppercase tracking-[0.15em] text-azul-oscuro"
+        >
           <tr>
             <th class="px-5 py-4 font-semibold">{{ t.actividad[idioma.actual()] }}</th>
             <th class="px-5 py-4 text-right font-semibold">{{ t.unaClase[idioma.actual()] }}</th>
@@ -15,15 +20,19 @@
         </thead>
         <tbody class="divide-y divide-linea">
           @for (tf of tarifas; track tf.disciplina) {
-            <tr>
-              <td class="px-5 py-4 font-semibold text-tinta">{{ tf.actividad[idioma.actual()] }}</td>
+            <tr class="transition hover:bg-niebla">
+              <td class="px-5 py-4 font-semibold text-tinta">
+                {{ tf.actividad[idioma.actual()] }}
+              </td>
               @if (tf.nota) {
-                <td colspan="2" class="px-5 py-4 text-right text-sm">{{ tf.nota[idioma.actual()] }}</td>
+                <td colspan="2" class="px-5 py-4 text-right text-sm text-texto-suave">
+                  {{ tf.nota[idioma.actual()] }}
+                </td>
               } @else {
-                <td class="px-5 py-4 text-right tabular-nums">
+                <td class="px-5 py-4 text-right font-semibold tabular-nums text-tinta">
                   {{ tf.unaClase !== null ? tf.unaClase + ' €' : '—' }}
                 </td>
-                <td class="px-5 py-4 text-right tabular-nums">
+                <td class="px-5 py-4 text-right font-semibold tabular-nums text-tinta">
                   {{ tf.dosClases !== null ? tf.dosClases + ' €' : '—' }}
                 </td>
               }
@@ -34,16 +43,24 @@
     </div>
 
     <!-- Tarifa plana destacada -->
-    <div class="relative mt-8 flex flex-col items-center gap-6 overflow-hidden rounded-lg bg-tinta p-8 text-papel md:flex-row md:justify-between">
-      <span class="absolute right-4 top-4 rounded-full border border-laton px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-laton">
-        {{ t.recomendada[idioma.actual()] }}
-      </span>
+    <div
+      class="mt-8 flex flex-col items-center gap-6 rounded-lg bg-azul p-8 text-white shadow-[0_12px_30px_rgba(45,59,245,0.25)] md:flex-row md:justify-between"
+    >
       <div class="text-center md:text-left">
-        <p class="font-titulos text-2xl">{{ t.plana[idioma.actual()] }}</p>
-        <p class="mt-1 text-papel/70">{{ t.planaTexto[idioma.actual()] }}</p>
+        <span
+          class="inline-block rounded-full border border-white/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em]"
+        >
+          {{ t.recomendada[idioma.actual()] }}
+        </span>
+        <p class="mt-3 font-titulos text-xl uppercase md:text-2xl">
+          {{ t.plana[idioma.actual()] }}
+        </p>
+        <p class="mt-1 text-white/80">{{ t.planaTexto[idioma.actual()] }}</p>
       </div>
-      <p class="font-titulos text-5xl text-laton">
-        {{ TARIFA_PLANA }} €<span class="font-texto text-base text-papel/60">{{ t.mes[idioma.actual()] }}</span>
+      <p class="flex items-baseline gap-1">
+        <span class="font-titulos text-4xl md:text-5xl">{{ TARIFA_PLANA }}</span>
+        <span class="text-3xl font-semibold md:text-4xl">€</span>
+        <span class="text-base text-white/70">{{ t.mes[idioma.actual()] }}</span>
       </p>
     </div>
 
@@ -51,10 +68,16 @@
     <div class="mt-10 flex flex-col items-center gap-5 text-center">
       <p class="text-texto-suave">
         {{ t.matricula[idioma.actual()] }}: {{ MATRICULA }} €
-        @if (CLASE_PRUEBA_GRATIS) { · {{ t.prueba[idioma.actual()] }} }
+        @if (CLASE_PRUEBA_GRATIS) {
+          · {{ t.prueba[idioma.actual()] }}
+        }
       </p>
-      <p-button [label]="UI.pruebaGratis[idioma.actual()]" size="large"
-                [routerLink]="['/', idioma.actual()]" fragment="contacto" />
+      <p-button
+        [label]="UI.pruebaGratis[idioma.actual()]"
+        size="large"
+        [routerLink]="['/', idioma.actual()]"
+        fragment="contacto"
+      />
     </div>
   </div>
 </section>

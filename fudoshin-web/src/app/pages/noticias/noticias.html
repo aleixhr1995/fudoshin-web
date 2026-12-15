@@ -2,22 +2,22 @@
                  [titulo]="t.titulo[idioma.actual()]"
                  [texto]="t.texto[idioma.actual()]" [kanji]="'報'" />
 
-<section class="bg-papel">
+<section class="bg-white">
   <div class="mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-2 lg:grid-cols-3">
     @for (n of noticias; track n.id) {
       <article [id]="n.id"
-               class="row-span-4 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white/70 transition hover:border-laton hover:shadow-lg">
+               class="row-span-4 grid scroll-mt-24 grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-white shadow-sm transition hover:border-azul hover:shadow-[0_12px_30px_rgba(45,59,245,0.12)]">
 
         <!-- 1. Fecha y categoría -->
-        <div class="flex items-center justify-between gap-4 border-b border-linea px-6 py-4 text-xs">
+        <div class="flex items-center justify-between gap-4 border-b border-linea bg-niebla px-6 py-4 text-xs">
           <time [attr.datetime]="n.fecha" class="text-texto-suave">{{ fecha(n) }}</time>
-          <span class="rounded-full bg-tinta px-3 py-1 font-semibold uppercase tracking-[0.15em] text-laton">
+          <span class="rounded-full bg-azul-claro px-3 py-1 font-semibold uppercase tracking-[0.15em] text-azul-oscuro">
             {{ categorias[n.categoria][idioma.actual()] }}
           </span>
         </div>
 
         <!-- 2. Título -->
-        <h2 class="px-6 pt-5 text-xl leading-snug text-tinta">{{ n.titulo[idioma.actual()] }}</h2>
+        <h2 class="px-6 pt-5 text-base leading-snug md:text-lg">{{ n.titulo[idioma.actual()] }}</h2>
 
         <!-- 3. Resumen y texto desplegable -->
         <div class="px-6 pt-3 text-texto-suave">
@@ -30,8 +30,9 @@
         <!-- 4. Botón -->
         <div class="flex items-end px-6 pb-6 pt-5">
           <button type="button" (click)="alternar(n.id)"
-                  class="border-b border-tinta pb-0.5 text-sm font-semibold text-tinta transition hover:border-laton hover:text-laton">
+                  class="inline-flex items-center gap-1 border-b-2 border-azul pb-0.5 text-sm font-semibold text-tinta transition hover:text-azul">
             {{ (abiertas().has(n.id) ? t.leerMenos : t.leerMas)[idioma.actual()] }}
+            <span class="transition" [class.rotate-180]="abiertas().has(n.id)">↓</span>
           </button>
         </div>
       </article>

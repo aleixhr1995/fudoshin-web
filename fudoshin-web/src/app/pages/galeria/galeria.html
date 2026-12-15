@@ -3,16 +3,16 @@
                  [texto]="t.texto[idioma.actual()]" [kanji]="'写真'" />
 
 <!-- Fotos -->
-<section class="bg-papel">
+<section class="bg-white">
   <div class="mx-auto max-w-6xl px-5 py-20">
     <app-section-title [antetitulo]="t.fotos[idioma.actual()]" [titulo]="t.momentos[idioma.actual()]" />
 
     <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
       @for (f of fotos; track f.src; let i = $index) {
         <button type="button" (click)="abrir(i)"
-                class="group relative aspect-[4/3] overflow-hidden rounded-md bg-tinta focus:outline-none focus-visible:ring-2 focus-visible:ring-laton">
-          <span aria-hidden="true"
-                class="absolute inset-0 flex items-center justify-center font-titulos text-5xl text-laton/20">道</span>
+                class="group relative aspect-[4/3] overflow-hidden rounded-md border border-linea bg-niebla focus:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+          <span aria-hidden="true" lang="ja"
+                class="absolute inset-0 flex items-center justify-center font-kanji text-6xl text-azul/15">道</span>
           <img [src]="f.src" [alt]="f.alt[idioma.actual()]" loading="lazy" (error)="ocultar($event)"
                class="relative h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-tinta/90 to-transparent p-3 text-left text-sm text-papel opacity-0 transition group-hover:opacity-100">
@@ -25,32 +25,33 @@
 </section>
 
 <!-- Vídeos -->
-<section class="bg-[#EFE9DD]">
+<section class="border-t border-linea bg-niebla">
   <div class="mx-auto max-w-6xl px-5 py-20">
     <app-section-title [antetitulo]="t.videos[idioma.actual()]" [titulo]="t.videos[idioma.actual()]" />
 
     <div class="grid gap-6 md:grid-cols-2">
       @for (v of videos; track $index) {
-        <figure class="overflow-hidden rounded-lg border border-linea bg-white/70">
-          <div class="relative aspect-video bg-tinta">
+        <figure class="overflow-hidden rounded-lg border border-linea bg-white shadow-sm">
+          <div class="relative aspect-video bg-niebla">
             @if (v.url) {
               <iframe [src]="urlSegura(v.url)" [title]="v.titulo[idioma.actual()]"
                       class="absolute inset-0 h-full w-full" loading="lazy"
                       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             } @else {
-              <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-papel">
-                <span aria-hidden="true" class="font-titulos text-5xl text-laton/40">道</span>
-                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-laton">{{ t.proximamente[idioma.actual()] }}</span>
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <span aria-hidden="true" lang="ja" class="font-kanji text-6xl text-azul/20">道</span>
+                <span class="rounded-full bg-azul-claro px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
+                  {{ t.proximamente[idioma.actual()] }}
+                </span>
               </div>
             }
           </div>
-          <figcaption class="px-5 py-4 font-semibold text-tinta">{{ v.titulo[idioma.actual()] }}</figcaption>
+          <figcaption class="border-t border-linea px-5 py-4 font-semibold text-tinta">{{ v.titulo[idioma.actual()] }}</figcaption>
         </figure>
       }
     </div>
   </div>
 </section>
-
 <!-- Visor a pantalla completa -->
 @if (fotoActual(); as f) {
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-tinta/95 p-4" (click)="cerrar()"
