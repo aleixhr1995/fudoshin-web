@@ -6,7 +6,18 @@
       <blockquote class="border-l-2 border-laton pl-5 font-titulos text-2xl leading-snug text-tinta">
         «{{ t.lema[idioma.actual()] }}»
       </blockquote>
-      <p class="mt-8 text-texto-suave">{{ t.estilo[idioma.actual()] }}</p>
+
+      <!-- Kushin Kai: 空 心 会 -->
+      <p class="mt-10 text-sm font-semibold uppercase tracking-[0.2em] text-texto-suave">{{ t.estilo[idioma.actual()] }}</p>
+      <div class="mt-5 grid grid-cols-3 divide-x divide-linea rounded-lg border border-linea bg-white/70">
+        @for (k of kushinKai; track k.kanji) {
+          <div class="flex flex-col items-center px-3 py-6 text-center">
+            <span class="font-titulos text-5xl leading-none text-tinta" lang="ja">{{ k.kanji }}</span>
+            <span class="mt-4 text-xs font-semibold tracking-[0.2em] text-laton">{{ k.lectura }}</span>
+            <span class="mt-1 text-sm text-texto-suave">{{ k.significado[idioma.actual()] }}</span>
+          </div>
+        }
+      </div>
     </div>
 
     <!-- Línea de tiempo -->

@@ -21,10 +21,16 @@ export class DojoLinaje {
       ca: "La finalitat de la nostra escola és formar bones persones a través de la pràctica continuada del karate.",
     },
     estilo: {
-      es: 'Practicamos Karate-Do Kushin Kai: KU, infinidad; SHIN, alma o espíritu; KAI, asociación.',
-      ca: 'Practiquem Karate-Do Kushin Kai: KU, infinitat; SHIN, ànima o esperit; KAI, associació.',
+      es: 'Practicamos Karate-Do Kushin Kai.',
+      ca: 'Practiquem Karate-Do Kushin Kai.',
     },
   } satisfies Record<string, Texto>;
+
+  protected readonly kushinKai: { kanji: string; lectura: string; significado: Texto }[] = [
+    { kanji: '空', lectura: 'KU', significado: { es: 'Infinidad', ca: 'Infinitat' } },
+    { kanji: '心', lectura: 'SHIN', significado: { es: 'Alma o espíritu', ca: 'Ànima o esperit' } },
+    { kanji: '会', lectura: 'KAI', significado: { es: 'Asociación', ca: 'Associació' } },
+  ];
 
   protected readonly hitos: Hito[] = [
     {
