@@ -1,10 +1,10 @@
 <header class="sticky top-0 z-50 border-b border-linea bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:gap-6">
     <!-- Logo y nombre -->
-    <a [routerLink]="['/', idioma.actual()]" class="flex items-center gap-3">
-      <img src="img/logo.png" alt="Fudoshin Dojo" class="h-12 w-12 object-contain" />
-      <span class="flex flex-col">
-        <span class="font-titulos text-sm uppercase tracking-[0.12em] text-tinta"
+    <a [routerLink]="['/', idioma.actual()]" class="flex min-w-0 items-center gap-2 sm:gap-3">
+      <img src="img/logo.png" alt="Fudoshin Dojo" class="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12" />
+      <span class="flex min-w-0 flex-col">
+        <span class="font-titulos text-xs uppercase leading-tight tracking-[0.06em] text-tinta sm:text-sm sm:tracking-[0.12em]"
           >Fudoshin Dojo</span
         >
         <span class="hidden text-[10px] uppercase tracking-[0.25em] text-texto-suave sm:block">{{
@@ -34,7 +34,7 @@
       </a>
     </nav>
 
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       <p-selectbutton
         [options]="opcionesIdioma"
         optionLabel="label"
@@ -54,7 +54,7 @@
       />
 
       <!-- Botón del menú en móvil -->
-      <button type="button" class="p-2 lg:hidden" aria-label="Menú" (click)="menuAbierto.set(true)">
+      <button type="button" class="p-1.5 lg:hidden" aria-label="Menú" (click)="menuAbierto.set(true)">
         <span class="block h-0.5 w-6 bg-tinta"></span>
         <span class="mt-1.5 block h-0.5 w-6 bg-tinta"></span>
         <span class="mt-1.5 block h-0.5 w-6 bg-tinta"></span>
