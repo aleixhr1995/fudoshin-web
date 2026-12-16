@@ -28,6 +28,7 @@ export class Galeria {
     todos: { es: 'Todos', ca: 'Tots' },
     album: { es: 'álbum', ca: 'àlbum' },
     albumes: { es: 'álbumes', ca: 'àlbums' },
+    nFoto: { es: 'foto', ca: 'foto' },
     nFotos: { es: 'fotos', ca: 'fotos' },
     videos: { es: 'Vídeos', ca: 'Vídeos' },
     entrenos: { es: 'Katas y competiciones', ca: 'Katas i competicions' },

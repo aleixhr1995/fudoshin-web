@@ -25,7 +25,7 @@ export const PROFESORES: Profesor[] = [
   },
   {
     id: 'salvador-chaves', nombre: 'Salvador Chaves', disciplinas: ['aikido'],
-    grados: [{ es: 'Sensei de aikido', ca: 'Sensei de aikido' }],
+    grados: [{ es: 'Sensei de aikido', ca: "Sensei d'aikido" }],
     bio: { es: 'Imparte aikido para niños y adultos en el dojo.', ca: 'Imparteix aikido per a infants i adults al dojo.' },
     foto: null, porConfirmar: false,
   },

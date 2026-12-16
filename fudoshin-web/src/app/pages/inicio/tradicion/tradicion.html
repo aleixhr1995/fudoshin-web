@@ -6,7 +6,7 @@
 
     <p class="mx-auto -mt-4 mb-16 max-w-2xl text-center text-texto-suave">{{ t.intro[idioma.actual()] }}</p>
 
-    <div class="grid gap-px overflow-hidden rounded-md border border-linea bg-linea sm:grid-cols-2">
+    <div class="grid gap-px overflow-hidden border border-linea bg-linea sm:grid-cols-2">
       @for (p of pilares; track p.romaji; let i = $index) {
         <article [appAparecer]="i * 100" class="flex gap-6 bg-papel p-8 md:gap-8 md:p-10">
           <!-- Kanji vertical a pincel -->

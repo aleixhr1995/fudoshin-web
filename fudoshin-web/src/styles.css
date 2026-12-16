@@ -69,7 +69,7 @@ section.bg-niebla {
   font-family: var(--font-kanji);
   color: var(--color-hanko);
   border: 2px solid var(--color-hanko);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 0.15em 0.3em;
   line-height: 1;
 }

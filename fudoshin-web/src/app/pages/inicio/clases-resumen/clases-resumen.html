@@ -6,7 +6,7 @@
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       @for (c of clases; track c.id) {
         <a [routerLink]="['/', idioma.actual(), 'clases']" [fragment]="c.id"
-           class="group relative row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden rounded-lg border border-linea bg-papel p-6 shadow-sm transition hover:-translate-y-1 hover:border-azul hover:shadow-[0_12px_30px_rgba(36,53,122,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+           class="group relative row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden border border-linea bg-papel p-6 transition hover:border-azul focus:outline-none focus-visible:ring-2 focus-visible:ring-azul">
           <!-- Kanji a pincel de fondo -->
           <span aria-hidden="true" lang="ja"
                 class="absolute -right-1 -top-2 font-kanji text-6xl text-azul/10 transition group-hover:text-azul/25">
@@ -27,7 +27,7 @@
 
     <div class="mt-12 text-center">
       <a [routerLink]="['/', idioma.actual(), 'clases']"
-         class="inline-flex items-center gap-2 border-b-2 border-azul pb-1 font-semibold text-tinta transition hover:text-azul">
+         class="inline-flex items-center gap-2 border-b border-azul pb-1 font-semibold text-tinta transition hover:text-azul">
         {{ t.verTodas[idioma.actual()] }} →
       </a>
     </div>

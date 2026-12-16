@@ -1,5 +1,5 @@
 <form [formGroup]="form" (ngSubmit)="enviar()" novalidate
-      class="rounded-lg border border-linea bg-niebla p-6 md:p-10">
+      class="border border-linea bg-niebla p-6 md:p-10">
   <h3 class="mb-8 text-lg md:text-xl">{{ t.titulo[idioma.actual()] }}</h3>
 
   <div class="grid gap-x-6 gap-y-5 md:grid-cols-2">
@@ -7,7 +7,7 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-sm font-semibold text-tinta">{{ t.nombre[idioma.actual()] }} *</span>
       <input formControlName="nombre" autocomplete="name"
-             class="h-12 rounded-md border bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
+             class="h-12 border bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
              [class.border-red-600]="mal('nombre')" [class.border-linea]="!mal('nombre')" />
       <span class="min-h-5 text-xs text-red-600">@if (mal('nombre')) { {{ t.obligatorio[idioma.actual()] }} }</span>
     </label>
@@ -16,7 +16,7 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-sm font-semibold text-tinta">{{ t.email[idioma.actual()] }} *</span>
       <input type="email" formControlName="email" autocomplete="email"
-             class="h-12 rounded-md border bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
+             class="h-12 border bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
              [class.border-red-600]="mal('email')" [class.border-linea]="!mal('email')" />
       <span class="min-h-5 text-xs text-red-600">@if (mal('email')) { {{ t.emailMal[idioma.actual()] }} }</span>
     </label>
@@ -25,7 +25,7 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-sm font-semibold text-tinta">{{ t.telefono[idioma.actual()] }}</span>
       <input type="tel" formControlName="telefono" autocomplete="tel"
-             class="h-12 rounded-md border border-linea bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20" />
+             class="h-12 border border-linea bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20" />
       <span class="min-h-5"></span>
     </label>
 
@@ -33,7 +33,7 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-sm font-semibold text-tinta">{{ t.clase[idioma.actual()] }}</span>
       <select formControlName="clase"
-              class="h-12 rounded-md border border-linea bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20">
+              class="h-12 border border-linea bg-papel px-4 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20">
         <option value="">{{ t.cualquiera[idioma.actual()] }}</option>
         @for (c of clases; track c.id) {
           <option [value]="c.nombre.es">{{ c.nombre[idioma.actual()] }}</option>
@@ -46,7 +46,7 @@
     <label class="flex flex-col gap-1.5 md:col-span-2">
       <span class="text-sm font-semibold text-tinta">{{ t.mensaje[idioma.actual()] }} *</span>
       <textarea formControlName="mensaje" rows="5"
-                class="resize-y rounded-md border bg-papel px-4 py-3 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
+                class="resize-y border bg-papel px-4 py-3 outline-none transition focus:border-azul focus:ring-2 focus:ring-azul/20"
                 [class.border-red-600]="mal('mensaje')" [class.border-linea]="!mal('mensaje')"></textarea>
       <span class="min-h-5 text-xs text-red-600">@if (mal('mensaje')) { {{ t.obligatorio[idioma.actual()] }} }</span>
     </label>
@@ -64,7 +64,7 @@
   <div class="mt-8 flex flex-wrap items-center gap-5">
     <p-button type="submit" [label]="t.enviar[idioma.actual()]" [loading]="estado() === 'enviando'" />
     @if (estado() === 'ok') {
-      <p class="rounded-full bg-azul-claro px-4 py-2 text-sm font-semibold text-azul-oscuro" role="status">✓ {{ t.ok[idioma.actual()] }}</p>
+      <p class="bg-azul-claro px-4 py-2 text-sm font-semibold text-azul-oscuro" role="status">✓ {{ t.ok[idioma.actual()] }}</p>
     }
     @if (estado() === 'error') {
       <p class="text-sm font-semibold text-red-600" role="alert">{{ t.error[idioma.actual()] }}</p>

@@ -9,20 +9,20 @@
     <ul class="mb-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-texto-suave">
       @for (tipo of tipos; track tipo) {
         <li class="flex items-center gap-2">
-          <span class="h-3 w-3 rounded-sm" [class]="colorLeyenda[tipo]"></span>
+          <span class="h-3 w-3" [class]="colorLeyenda[tipo]"></span>
           {{ t.leyenda[tipo][idioma.actual()] }}
         </li>
       }
     </ul>
 
     <!-- Escritorio: tabla semanal -->
-    <div class="hidden overflow-hidden rounded-lg border border-linea shadow-sm lg:block">
+    <div class="hidden overflow-hidden border border-linea lg:block">
       <table class="w-full table-fixed border-collapse text-sm">
         <colgroup>
           <col class="w-36" />
           @for (d of dias; track d.id) { <col /> }
         </colgroup>
-        <thead class="border-b-2 border-azul bg-niebla text-tinta">
+        <thead class="border-b border-azul bg-niebla text-tinta">
           <tr>
             <th class="px-4 py-4 text-left text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
               {{ t.hora[idioma.actual()] }}
@@ -40,7 +40,7 @@
                 <td class="px-2 py-2 align-top">
                   <div class="flex flex-col gap-2">
                     @for (s of celda(d.id, f); track $index) {
-                      <div class="min-h-14 rounded border-l-4 px-3 py-2" [class]="estilos[s.tipo]">
+                      <div class="min-h-14 border-l-2 px-3 py-2" [class]="estilos[s.tipo]">
                         <p class="font-semibold leading-snug">{{ s.grupo[idioma.actual()] }}</p>
                         @if (edad(s.grupoId); as e) {
                           <p class="mt-0.5 text-xs text-texto-suave">{{ e }}</p>
@@ -59,11 +59,11 @@
     <!-- Móvil y tablet: un bloque por día -->
     <div class="grid gap-6 sm:grid-cols-2 lg:hidden">
       @for (d of dias; track d.id) {
-        <div class="overflow-hidden rounded-lg border border-linea bg-papel shadow-sm">
-          <h2 class="border-b-2 border-azul bg-niebla px-5 py-3 text-sm">{{ d.nombre[idioma.actual()] }}</h2>
+        <div class="overflow-hidden border border-linea bg-papel">
+          <h2 class="border-b border-azul bg-niebla px-5 py-3 text-sm">{{ d.nombre[idioma.actual()] }}</h2>
           <ul class="divide-y divide-linea">
             @for (s of delDia(d.id); track $index) {
-              <li class="grid grid-cols-[110px_1fr] items-start gap-4 border-l-4 px-4 py-3" [class]="estilos[s.tipo]">
+              <li class="grid grid-cols-[110px_1fr] items-start gap-4 border-l-2 px-4 py-3" [class]="estilos[s.tipo]">
                 <span class="pt-0.5 font-titulos text-xs tabular-nums text-tinta">{{ s.inicio }}–{{ s.fin }}</span>
                 <span>
                   <span class="block font-semibold leading-snug">{{ s.grupo[idioma.actual()] }}</span>

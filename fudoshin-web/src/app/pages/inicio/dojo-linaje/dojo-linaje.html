@@ -3,13 +3,13 @@
     <!-- Texto -->
     <div>
       <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]" [titulo]="t.titulo[idioma.actual()]" />
-      <blockquote class="border-l-4 border-azul pl-6 text-xl font-medium leading-relaxed text-tinta">
+      <blockquote class="border-l-2 border-azul pl-6 text-xl font-medium leading-relaxed text-tinta">
         «{{ t.lema[idioma.actual()] }}»
       </blockquote>
 
       <!-- Kushin Kai: 空 心 会 -->
       <p class="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-texto-suave">{{ t.estilo[idioma.actual()] }}</p>
-      <div class="mt-5 grid grid-cols-3 divide-x divide-linea rounded-lg border border-linea">
+      <div class="mt-5 grid grid-cols-3 divide-x divide-linea border border-linea">
         @for (k of kushinKai; track k.kanji) {
           <div class="flex flex-col items-center px-3 py-6 text-center">
             <span class="font-kanji text-5xl leading-none text-tinta" lang="ja">{{ k.kanji }}</span>
@@ -24,7 +24,7 @@
     <ol class="relative ml-2 border-l-2 border-linea pl-10">
       @for (h of hitos; track h.anio) {
         <li class="relative pb-12 last:pb-0">
-          <span class="absolute -left-[3.06rem] top-1.5 h-4 w-4 rounded-full border-2"
+          <span class="absolute -left-[3.06rem] top-1.5 h-3.5 w-3.5 rotate-45 border"
                 [class]="h.destacado ? 'border-azul bg-azul shadow-[0_0_0_5px_#E6E8F1]' : 'border-tinta bg-papel'"></span>
           <p class="font-titulos text-2xl" [class]="h.destacado ? 'text-azul' : 'text-tinta'">{{ h.anio }}</p>
           <p class="mt-2 font-semibold text-tinta">{{ h.titulo[idioma.actual()] }}</p>
