@@ -42,7 +42,7 @@ export class Horarios {
   protected readonly estilos: Record<TipoSesion, string> = {
     clase: 'border-l-azul bg-azul-claro',
     reservado: 'border-l-linea bg-niebla text-texto-suave',
-    'sala-abierta': 'border-l-tinta bg-white shadow-sm',
+    'sala-abierta': 'border-l-tinta bg-papel',
   };
 
   protected readonly colorLeyenda: Record<TipoSesion, string> = {

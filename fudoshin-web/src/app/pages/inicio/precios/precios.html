@@ -7,32 +7,32 @@
     />
 
     <!-- Tabla de cuotas -->
-    <div class="overflow-x-auto rounded-lg border border-linea bg-papel shadow-sm">
+    <div class="overflow-x-auto border border-linea bg-papel">
       <table class="w-full text-left">
         <thead
-          class="border-b-2 border-azul bg-azul-claro text-xs uppercase tracking-[0.15em] text-azul-oscuro"
+          class="border-b border-azul text-[11px] uppercase tracking-[0.08em] text-azul-oscuro sm:text-xs sm:tracking-[0.15em]"
         >
           <tr>
-            <th class="px-5 py-4 font-semibold">{{ t.actividad[idioma.actual()] }}</th>
-            <th class="px-5 py-4 text-right font-semibold">{{ t.unaClase[idioma.actual()] }}</th>
-            <th class="px-5 py-4 text-right font-semibold">{{ t.dosClases[idioma.actual()] }}</th>
+            <th class="px-3 py-4 sm:px-5 font-semibold">{{ t.actividad[idioma.actual()] }}</th>
+            <th class="px-3 py-4 sm:px-5 text-right font-semibold">{{ t.unaClase[idioma.actual()] }}</th>
+            <th class="px-3 py-4 sm:px-5 text-right font-semibold">{{ t.dosClases[idioma.actual()] }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-linea">
           @for (tf of tarifas; track tf.disciplina) {
             <tr class="transition hover:bg-niebla">
-              <td class="px-5 py-4 font-semibold text-tinta">
+              <td class="px-3 py-4 sm:px-5 font-semibold text-tinta">
                 {{ tf.actividad[idioma.actual()] }}
               </td>
               @if (tf.nota) {
-                <td colspan="2" class="px-5 py-4 text-right text-sm text-texto-suave">
+                <td colspan="2" class="px-3 py-4 sm:px-5 text-right text-sm text-texto-suave">
                   {{ tf.nota[idioma.actual()] }}
                 </td>
               } @else {
-                <td class="px-5 py-4 text-right font-semibold tabular-nums text-tinta">
+                <td class="px-3 py-4 sm:px-5 text-right font-semibold tabular-nums text-tinta">
                   {{ tf.unaClase !== null ? tf.unaClase + ' €' : '—' }}
                 </td>
-                <td class="px-5 py-4 text-right font-semibold tabular-nums text-tinta">
+                <td class="px-3 py-4 sm:px-5 text-right font-semibold tabular-nums text-tinta">
                   {{ tf.dosClases !== null ? tf.dosClases + ' €' : '—' }}
                 </td>
               }
@@ -42,26 +42,28 @@
       </table>
     </div>
 
-    <!-- Tarifa plana destacada -->
-    <div
-      class="mt-8 flex flex-col items-center gap-6 rounded-lg bg-azul p-8 text-white shadow-[0_12px_30px_rgba(45,59,245,0.25)] md:flex-row md:justify-between"
-    >
-      <div class="text-center md:text-left">
-        <span
-          class="inline-block rounded-full border border-white/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em]"
-        >
-          {{ t.recomendada[idioma.actual()] }}
-        </span>
-        <p class="mt-3 font-titulos text-xl uppercase md:text-2xl">
-          {{ t.plana[idioma.actual()] }}
+    <!-- Tarifa plana destacada: bloque en tinta, sobrio, con línea índigo arriba -->
+    <div class="relative mt-8 overflow-hidden bg-tinta text-papel">
+      <span class="absolute inset-x-0 top-0 h-px bg-azul"></span>
+      <span aria-hidden="true" lang="ja"
+            class="kanji-fondo absolute right-6 top-1/2 hidden -translate-y-1/2 text-[8rem] md:block"
+            style="color: var(--color-papel)">道</span>
+      <div class="relative flex flex-col items-center gap-6 p-8 md:flex-row md:justify-between md:pl-10 md:pr-40">
+        <div class="text-center md:text-left">
+          <span class="inline-block border border-papel/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-papel/80">
+            {{ t.recomendada[idioma.actual()] }}
+          </span>
+          <p class="mt-4 font-titulos text-2xl font-semibold tracking-[0.02em] md:text-3xl">
+            {{ t.plana[idioma.actual()] }}
+          </p>
+          <p class="mt-1 text-papel/70">{{ t.planaTexto[idioma.actual()] }}</p>
+        </div>
+        <p class="flex items-baseline gap-1">
+          <span class="font-titulos text-5xl font-semibold">{{ TARIFA_PLANA }}</span>
+          <span class="font-titulos text-3xl">€</span>
+          <span class="ml-1 text-base text-papel/60">{{ t.mes[idioma.actual()] }}</span>
         </p>
-        <p class="mt-1 text-white/80">{{ t.planaTexto[idioma.actual()] }}</p>
       </div>
-      <p class="flex items-baseline gap-1">
-        <span class="font-titulos text-4xl md:text-5xl">{{ TARIFA_PLANA }}</span>
-        <span class="text-3xl font-semibold md:text-4xl">€</span>
-        <span class="text-base text-white/70">{{ t.mes[idioma.actual()] }}</span>
-      </p>
     </div>
 
     <!-- Notas y llamada a la acción -->

@@ -39,8 +39,8 @@ export class Galeria {
   // Filtro por tipo de álbum (null = todos)
   protected readonly filtro = signal<CategoriaAlbum | null>(null);
 
-  protected readonly chipActivo = 'border-azul bg-azul text-white';
-  protected readonly chipInactivo = 'border-linea bg-white text-tinta hover:border-azul hover:text-azul';
+  protected readonly chipActivo = 'border-azul bg-azul text-papel';
+  protected readonly chipInactivo = 'border-linea bg-papel text-tinta hover:border-azul hover:text-azul';
 
   // Álbumes agrupados por año, del más reciente al más antiguo
   protected readonly anios = computed(() => {

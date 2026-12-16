@@ -38,7 +38,7 @@
         <div class="grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           @for (a of g.albumes; track a.id) {
             <button type="button" (click)="abrir(a)"
-                    class="group overflow-hidden rounded-lg border border-linea bg-papel text-left shadow-sm transition hover:border-azul hover:shadow-[0_12px_30px_rgba(45,59,245,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+                    class="group overflow-hidden rounded-lg border border-linea bg-papel text-left shadow-sm transition hover:border-azul hover:shadow-[0_12px_30px_rgba(36,53,122,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-azul">
               <div class="relative aspect-[4/3] overflow-hidden bg-niebla">
                 <img [src]="a.fotos[a.portada].src" [alt]="a.fotos[a.portada].alt[idioma.actual()]" loading="lazy"
                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

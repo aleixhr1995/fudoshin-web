@@ -1,9 +1,11 @@
-<header class="relative overflow-hidden border-b border-linea bg-niebla text-tinta">
+<header class="relative overflow-hidden border-b border-linea bg-niebla text-tinta"
+        style="background-image: var(--textura-papel)">
+  <!-- Kanji vertical de fondo en tinta. En móvil se oculta para no montarse sobre el título -->
   <span aria-hidden="true" lang="ja"
-        class="pointer-events-none absolute -right-4 top-1/2 -translate-y-1/2 select-none font-kanji text-[12rem] leading-none text-azul/[0.07] md:text-[16rem]">
+        class="kanji-fondo absolute right-6 top-1/2 hidden -translate-y-1/2 text-[7rem] whitespace-nowrap [writing-mode:vertical-rl] sm:block md:right-12 md:text-[8.5rem]">
     {{ kanji() }}
   </span>
-  <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-24">
+  <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
     @if (antetitulo()) {
       <p class="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-azul-oscuro">
         <span class="h-px w-8 bg-azul"></span>
@@ -12,8 +14,13 @@
     }
     <h1 class="max-w-3xl text-3xl leading-tight md:text-5xl">{{ titulo() }}</h1>
     @if (texto()) {
-      <p class="mt-5 max-w-2xl text-lg text-texto-suave">{{ texto() }}</p>
+      <p class="mt-5 max-w-2xl text-base text-texto-suave md:text-lg">{{ texto() }}</p>
     }
-    <span class="mt-8 block h-1 w-16 rounded-full bg-azul"></span>
+    <!-- Separador fino con rombo, igual que en los títulos de sección -->
+    <div class="mt-8 flex w-32 items-center gap-3" aria-hidden="true">
+      <span class="h-px flex-1 bg-linea"></span>
+      <span class="h-2 w-2 rotate-45 bg-azul"></span>
+      <span class="h-px flex-1 bg-linea"></span>
+    </div>
   </div>
 </header>

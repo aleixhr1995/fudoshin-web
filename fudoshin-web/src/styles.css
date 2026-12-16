@@ -10,10 +10,10 @@
   --color-texto: #1C1A16;
   --color-texto-suave: #6A6457;
 
-  /* Colores del dojo */
-  --color-azul: #2D3BF5;
-  --color-azul-oscuro: #1E2BC9;
-  --color-azul-claro: #E8EAFB;
+  /* Colores del dojo en índigo tradicional (ai-iro) */
+  --color-azul: #24357A;
+  --color-azul-oscuro: #1A2659;
+  --color-azul-claro: #E6E8F1;
 
   /* Acento tradicional: rojo de sello (hanko), solo para detalles pequeños */
   --color-hanko: #B3261E;
@@ -42,11 +42,6 @@
     @apply font-titulos font-semibold text-tinta;
     letter-spacing: 0.02em;
     line-height: 1.2;
-  }
-
-  /* El logo tiene fondo blanco: así el blanco se funde con el papel */
-  img[src$='logo.png'] {
-    mix-blend-mode: multiply;
   }
 }
 

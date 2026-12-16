@@ -5,21 +5,23 @@
 
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       @for (p of profesores; track p.id) {
-        <article class="row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden rounded-lg border bg-papel shadow-sm transition hover:border-azul"
+        <article class="row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden border bg-papel transition-colors hover:border-azul"
                  [class.border-linea]="!p.porConfirmar"
                  [class.border-dashed]="p.porConfirmar"
                  [class.border-texto-suave/40]="p.porConfirmar">
 
           <!-- 1. Foto o iniciales -->
-          <div class="relative bg-niebla" [class.aspect-square]="p.foto" [class.h-36]="!p.foto">
+          <div class="relative border-b border-linea bg-niebla" style="background-image: var(--textura-papel)" [class.aspect-square]="p.foto" [class.h-36]="!p.foto">
             @if (p.foto && !sinFoto().has(p.id)) {
               <img [src]="p.foto" [alt]="p.nombre" loading="lazy" (error)="fotoFallida(p.id)"
                    class="h-full w-full object-cover" />
             } @else {
               <div class="flex h-full w-full items-center justify-center">
-                <span class="flex h-20 w-20 items-center justify-center rounded-full bg-papel font-titulos text-2xl shadow-sm ring-2"
-                      [class.text-azul]="!p.porConfirmar" [class.ring-azul]="!p.porConfirmar"
-                      [class.text-texto-suave]="p.porConfirmar" [class.ring-linea]="p.porConfirmar">
+                <!-- Iniciales en un sello cuadrado, como un hanko -->
+                <span class="flex h-16 w-16 items-center justify-center border-2 bg-papel font-titulos text-2xl font-semibold tracking-[0.05em]"
+                      [class.border-azul]="!p.porConfirmar" [class.text-azul]="!p.porConfirmar"
+                      [class.border-dashed]="p.porConfirmar" [class.border-linea]="p.porConfirmar"
+                      [class.text-texto-suave]="p.porConfirmar">
                   {{ iniciales(p) }}
                 </span>
               </div>
