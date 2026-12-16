@@ -1,24 +1,37 @@
 <section id="goyokun" class="relative overflow-hidden bg-tinta text-papel">
-  <!-- Franja azul arriba, como en el footer -->
-  <div class="absolute inset-x-0 top-0 h-1 bg-azul"></div>
+  <!-- Línea azul fina arriba -->
+  <div class="absolute inset-x-0 top-0 h-px bg-azul"></div>
 
-  <div class="mx-auto max-w-4xl px-5 py-24">
+  <!-- Kanji de fondo: 道 (dō, "el camino") -->
+  <span aria-hidden="true" lang="ja"
+        class="kanji-fondo absolute -right-10 top-1/2 -translate-y-1/2 text-[18rem] md:text-[28rem]"
+        style="color: var(--color-papel)">
+    道
+  </span>
+
+  <div class="relative mx-auto max-w-4xl px-5 py-24 md:py-32">
     <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
                        [titulo]="t.titulo[idioma.actual()]"
                        [centrado]="true" [oscuro]="true" />
 
-    <p class="mx-auto -mt-4 mb-14 max-w-2xl text-center text-papel/70">{{ t.intro[idioma.actual()] }}</p>
+    <p class="mx-auto -mt-4 mb-16 max-w-2xl text-center text-papel/70">{{ t.intro[idioma.actual()] }}</p>
 
-    <ol class="divide-y divide-papel/10 border-y border-papel/10">
+    <ol class="mx-auto max-w-2xl">
       @for (j of juramentos; track j.kanji) {
-        <li class="group flex items-center gap-6 px-2 py-5 transition hover:bg-papel/5 md:gap-10 md:px-4">
-          <span lang="ja"
-                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-azul font-kanji text-3xl text-white transition group-hover:scale-110 md:h-16 md:w-16 md:text-4xl">
+        <li class="flex items-center gap-6 py-5 md:gap-10">
+          <span lang="ja" class="w-12 shrink-0 text-center font-kanji text-4xl text-papel md:w-16 md:text-5xl">
             {{ j.kanji }}
           </span>
-          <span class="text-lg font-medium md:text-2xl">{{ j.texto[idioma.actual()] }}</span>
+          <span class="h-10 w-px shrink-0 bg-papel/20"></span>
+          <span class="font-titulos text-lg font-medium md:text-2xl">{{ j.texto[idioma.actual()] }}</span>
         </li>
       }
     </ol>
+
+    <!-- Cierre: 押忍 (osu) -->
+    <div class="mt-16 flex justify-center">
+      <span lang="ja" class="sello px-2 py-1.5 text-2xl md:text-3xl"
+            style="color: #E0574F; border-color: #E0574F">押忍</span>
+    </div>
   </div>
 </section>

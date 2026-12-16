@@ -9,10 +9,11 @@ import { Goyokun } from './goyokun/goyokun';
 import { GaleriaPreview } from './galeria-preview/galeria-preview';
 import { Precios } from './precios/precios';
 import { Contacto } from './contacto/contacto';
+import { Tradicion } from './tradicion/tradicion';
 
 @Component({
   selector: 'app-inicio',
-  imports: [Hero, DojoLinaje, Aniversario, ClasesResumen, Horario, Profesores, Goyokun, GaleriaPreview, Precios, Contacto],
+  imports: [Hero, DojoLinaje, Aniversario, ClasesResumen, Horario, Profesores, Tradicion, Goyokun, GaleriaPreview, Precios, Contacto],
   templateUrl: './inicio.html',
 })
 export class Inicio {}

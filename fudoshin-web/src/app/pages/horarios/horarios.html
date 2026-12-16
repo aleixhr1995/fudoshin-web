@@ -2,7 +2,7 @@
                  [titulo]="t.titulo[idioma.actual()]"
                  [texto]="t.texto[idioma.actual()]" [kanji]="'時'" />
 
-<section class="bg-white">
+<section class="bg-papel">
   <div class="mx-auto max-w-7xl px-5 py-16">
 
     <!-- Leyenda -->
@@ -59,7 +59,7 @@
     <!-- Móvil y tablet: un bloque por día -->
     <div class="grid gap-6 sm:grid-cols-2 lg:hidden">
       @for (d of dias; track d.id) {
-        <div class="overflow-hidden rounded-lg border border-linea bg-white shadow-sm">
+        <div class="overflow-hidden rounded-lg border border-linea bg-papel shadow-sm">
           <h2 class="border-b-2 border-azul bg-niebla px-5 py-3 text-sm">{{ d.nombre[idioma.actual()] }}</h2>
           <ul class="divide-y divide-linea">
             @for (s of delDia(d.id); track $index) {

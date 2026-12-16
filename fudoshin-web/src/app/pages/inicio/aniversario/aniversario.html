@@ -18,7 +18,7 @@
     <!-- Eventos del aniversario -->
     <div class="space-y-4">
       @for (e of a.eventos; track $index) {
-        <article class="rounded-lg border-l-4 border-azul bg-white p-6 shadow-sm">
+        <article class="rounded-lg border-l-4 border-azul bg-papel p-6 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-azul-oscuro">
             {{ e.fecha ? formatearFecha(e.fecha) : t.proximamente[idioma.actual()] }}
           </p>

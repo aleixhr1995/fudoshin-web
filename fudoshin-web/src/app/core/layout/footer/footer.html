@@ -1,33 +1,40 @@
-<footer class="bg-tinta text-white">
-  <!-- Franja azul superior, como el borde de los pétalos -->
-  <div class="h-1 bg-azul"></div>
+<footer class="relative overflow-hidden bg-tinta text-papel">
+  <!-- Línea azul fina arriba -->
+  <div class="h-px bg-azul"></div>
 
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-4">
+  <!-- Kanji de fondo: 不動心 (fudoshin) -->
+  <span aria-hidden="true" lang="ja"
+        class="kanji-fondo absolute -right-4 bottom-0 text-[9rem] [writing-mode:vertical-rl] md:text-[12rem]"
+        style="color: var(--color-papel)">
+    不動心
+  </span>
+
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-4">
     <!-- Marca -->
     <div class="md:col-span-2">
       <div class="flex items-center gap-4">
-        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1.5">
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-papel p-1.5">
           <img src="img/logo.png" alt="" class="h-full w-full object-contain" />
         </span>
         <span class="flex flex-col">
-          <span class="font-titulos text-base uppercase tracking-[0.12em]">Fudoshin Dojo</span>
-          <span class="mt-1 text-[10px] uppercase tracking-[0.25em] text-white/60">{{ UI.escuela[idioma.actual()] }}</span>
+          <span class="font-titulos text-lg font-semibold tracking-[0.02em]">Fudoshin Dojo</span>
+          <span class="mt-1 text-[10px] uppercase tracking-[0.25em] text-papel/60">{{ UI.escuela[idioma.actual()] }}</span>
         </span>
       </div>
-      <p class="mt-6 max-w-sm text-white/70">{{ t.lema[idioma.actual()] }}</p>
-      <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-white/80">
-        <span class="h-2 w-2 rounded-full bg-azul"></span>
+      <p class="mt-6 max-w-sm font-titulos text-lg text-papel/80">{{ t.lema[idioma.actual()] }}</p>
+      <span class="mt-6 inline-flex items-center gap-3 rounded-sm border border-papel/20 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-papel/80">
+        <span class="h-2 w-2 bg-azul"></span>
         {{ aniversario.apertura }} – {{ aniversario.actual }} · {{ aniversario.sello[idioma.actual()] }}
       </span>
     </div>
 
     <!-- Navegar -->
     <div>
-      <p class="mb-5 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.navegar[idioma.actual()] }}</p>
+      <p class="mb-5 border-l border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.navegar[idioma.actual()] }}</p>
       <ul class="space-y-2.5">
         @for (e of enlaces; track e.ruta) {
           <li>
-            <a [routerLink]="['/', idioma.actual(), e.ruta]" class="text-white/70 transition-colors hover:text-white">
+            <a [routerLink]="['/', idioma.actual(), e.ruta]" class="text-papel/70 transition-colors hover:text-papel">
               {{ e.texto[idioma.actual()] }}
             </a>
           </li>
@@ -37,32 +44,35 @@
 
     <!-- Contacto -->
     <div>
-      <p class="mb-5 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.contacto[idioma.actual()] }}</p>
-      <address class="space-y-2 not-italic text-white/70">
+      <p class="mb-5 border-l border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.contacto[idioma.actual()] }}</p>
+      <address class="space-y-2 not-italic text-papel/70">
         @for (linea of c.direccion; track linea) {
           <p>{{ linea }}</p>
         }
         @for (tel of c.telefonos; track tel.tel) {
-          <p><a [href]="'tel:' + tel.tel" class="transition-colors hover:text-white">{{ tel.texto }}</a></p>
+          <p><a [href]="'tel:' + tel.tel" class="transition-colors hover:text-papel">{{ tel.texto }}</a></p>
         }
-        <p><a [href]="'mailto:' + c.email" class="break-all transition-colors hover:text-white">{{ c.email }}</a></p>
-        <p><a [href]="c.mapaUrl" target="_blank" rel="noopener" class="font-semibold text-white underline decoration-azul decoration-2 underline-offset-4">
+        <p><a [href]="'mailto:' + c.email" class="break-all transition-colors hover:text-papel">{{ c.email }}</a></p>
+        <p><a [href]="c.mapaUrl" target="_blank" rel="noopener" class="font-semibold text-papel underline decoration-azul decoration-1 underline-offset-4">
           {{ t.comoLlegar[idioma.actual()] }}
         </a></p>
       </address>
 
-      <p class="mb-4 mt-8 border-l-2 border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.siguenos[idioma.actual()] }}</p>
+      <p class="mb-4 mt-8 border-l border-azul pl-3 text-xs font-semibold uppercase tracking-[0.2em]">{{ t.siguenos[idioma.actual()] }}</p>
       <div class="flex gap-4">
         @for (r of c.redes; track r.url) {
-          <a [href]="r.url" target="_blank" rel="noopener" class="text-white/70 transition-colors hover:text-white">{{ r.nombre }}</a>
+          <a [href]="r.url" target="_blank" rel="noopener" class="text-papel/70 transition-colors hover:text-papel">{{ r.nombre }}</a>
         }
       </div>
     </div>
   </div>
 
-  <div class="border-t border-white/10">
-    <p class="mx-auto max-w-6xl px-5 py-5 text-xs text-white/50">
-      © {{ anio }} {{ c.nombre }}. {{ t.derechos[idioma.actual()] }}
-    </p>
+  <div class="relative border-t border-papel/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+      <p class="text-xs text-papel/50">
+        © {{ anio }} {{ c.nombre }}. {{ t.derechos[idioma.actual()] }}
+      </p>
+      <span lang="ja" aria-hidden="true" class="font-kanji text-lg text-papel/50">押忍</span>
+    </div>
   </div>
 </footer>

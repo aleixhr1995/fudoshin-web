@@ -1,11 +1,11 @@
-<section id="profesores" class="bg-white">
+<section id="profesores" class="bg-papel">
   <div class="mx-auto max-w-6xl px-5 py-24">
     <app-section-title [antetitulo]="t.antetitulo[idioma.actual()]"
                        [titulo]="t.titulo[idioma.actual()]" [centrado]="true" />
 
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       @for (p of profesores; track p.id) {
-        <article class="row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden rounded-lg border bg-white shadow-sm transition hover:border-azul"
+        <article class="row-span-5 grid grid-rows-subgrid gap-0 overflow-hidden rounded-lg border bg-papel shadow-sm transition hover:border-azul"
                  [class.border-linea]="!p.porConfirmar"
                  [class.border-dashed]="p.porConfirmar"
                  [class.border-texto-suave/40]="p.porConfirmar">
@@ -17,7 +17,7 @@
                    class="h-full w-full object-cover" />
             } @else {
               <div class="flex h-full w-full items-center justify-center">
-                <span class="flex h-20 w-20 items-center justify-center rounded-full bg-white font-titulos text-2xl shadow-sm ring-2"
+                <span class="flex h-20 w-20 items-center justify-center rounded-full bg-papel font-titulos text-2xl shadow-sm ring-2"
                       [class.text-azul]="!p.porConfirmar" [class.ring-azul]="!p.porConfirmar"
                       [class.text-texto-suave]="p.porConfirmar" [class.ring-linea]="p.porConfirmar">
                   {{ iniciales(p) }}

@@ -2,34 +2,96 @@
 @import '@openng/optimus-ui-tailwindcss';
 
 @theme {
-  --color-tinta: #0B0B0F;
-  --color-papel: #FFFFFF;
-  --color-niebla: #F4F5FA;
+  /* Base tradicional: papel washi y tinta sumi */
+  --color-tinta: #15130F;
+  --color-papel: #F7F3EA;
+  --color-niebla: #EFE9DC;
+  --color-linea: #DDD5C4;
+  --color-texto: #1C1A16;
+  --color-texto-suave: #6A6457;
+
+  /* Colores del dojo */
   --color-azul: #2D3BF5;
   --color-azul-oscuro: #1E2BC9;
-  --color-azul-claro: #EEF0FF;
-  --color-texto: #111114;
-  --color-texto-suave: #5A5D6B;
-  --color-linea: #E4E6EE;
+  --color-azul-claro: #E8EAFB;
 
-  /* Provisionales: se borran cuando ninguna sección los use */
+  /* Acento tradicional: rojo de sello (hanko), solo para detalles pequeños */
+  --color-hanko: #B3261E;
+
+  /* Provisional: se borra cuando ninguna sección lo use */
   --color-laton: var(--color-azul-oscuro);
-  --color-hanko: var(--color-tinta);
 
-  --font-titulos: 'Michroma', sans-serif;
+  --font-titulos: 'Shippori Mincho', serif;
   --font-kanji: 'Yuji Syuku', serif;
   --font-texto: 'Manrope', sans-serif;
+}
+
+/* Textura de papel muy sutil */
+:root {
+  --textura-papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
   body {
     @apply bg-papel text-texto font-texto antialiased;
+    background-image: var(--textura-papel);
   }
   h1,
   h2,
   h3 {
-    @apply font-titulos font-normal uppercase tracking-wide text-tinta;
+    @apply font-titulos font-semibold text-tinta;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
   }
+
+  /* El logo tiene fondo blanco: así el blanco se funde con el papel */
+  img[src$='logo.png'] {
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Las secciones con fondo papel o niebla también llevan la textura */
+section.bg-papel,
+section.bg-niebla {
+  background-image: var(--textura-papel);
+}
+
+/* Kanji grande de fondo, decorativo */
+.kanji-fondo {
+  font-family: var(--font-kanji);
+  color: var(--color-tinta);
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Sello rojo cuadrado, como un hanko */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kanji);
+  color: var(--color-hanko);
+  border: 2px solid var(--color-hanko);
+  border-radius: 4px;
+  padding: 0.15em 0.3em;
+  line-height: 1;
+}
+
+/* Línea fina separadora con un punto central, estilo sobrio */
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-linea);
+}
+.separador::before,
+.separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
 }
 
 /* Aparecer al hacer scroll */
@@ -37,15 +99,13 @@
   opacity: 0;
 }
 .aparecer.visible {
-  animation: aparecer 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: aparecer 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-
-
 
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
